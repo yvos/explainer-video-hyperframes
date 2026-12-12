@@ -1,0 +1,33 @@
+{
+  "name": "explainer-video",
+  "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hyperframes",
+    "video",
+    "explainer",
+    "brand-kit",
+    "voice-over",
+    "elevenlabs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Explainer Video",
+    "shortDescription": "Explainer videos in your own house style",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Maak een uitlegvideo van dit projectplan",
+      "Maak een merkpakket van onze huisstijl"
+    ]
+  },
+  "author": {
+    "name": "Yuri Vos"
+  },
+  "homepage": "https://github.com/yvos/explainer-video",
+  "repository": "https://github.com/yvos/explainer-video"
+}

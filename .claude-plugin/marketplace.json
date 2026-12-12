@@ -1,0 +1,16 @@
+{
+  "name": "explainer-video",
+  "owner": {
+    "name": "Yuri Vos"
+  },
+  "plugins": [
+    {
+      "name": "explainer-video",
+      "source": "./",
+      "description": "Explainer videos in your own house style, on top of HyperFrames.",
+      "category": "productivity",
+      "license": "Apache-2.0"
+    }
+  ],
+  "description": "Explainer videos in your own house style, on top of HyperFrames."
+}

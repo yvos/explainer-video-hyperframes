@@ -1,0 +1,19 @@
+{
+  "name": "explainer-video",
+  "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills: brand kit onboarding, choosing a kit per film, and the voice (local draft voice, own recording or ElevenLabs).",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hyperframes",
+    "video",
+    "explainer",
+    "brand-kit",
+    "voice-over",
+    "elevenlabs"
+  ],
+  "author": {
+    "name": "Yuri Vos"
+  },
+  "homepage": "https://github.com/yvos/explainer-video",
+  "repository": "https://github.com/yvos/explainer-video"
+}
