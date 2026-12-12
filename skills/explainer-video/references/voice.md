@@ -31,6 +31,7 @@ The voice reads the spoken text, the screen shows the written text. `pronunciati
   2. Choosing a voice: `search_voices` lists the voices in the user's own library. `search_voice_library` searches the public library (search for example "Dutch narrator"); give the user a short list with the preview URLs, which are free to download and listen to. A public voice works only after the user adds it to their own library; the MCP cannot do that. Give the user the steps: on elevenlabs.io open Voice Library, search the voice's name, click Add (free tier: three slots), then tell you which one. Check with `search_voices` that it is there before using it; until then `text_to_speech` returns `voice_not_found` (no characters charged).
   3. Per scene: `text_to_speech` with `voice_id` from `voice.json`, `language` set to the narration language (the default is `en`), `model_id` `eleven_multilingual_v2` and `output_directory` set to the project's `assets/vo/`. The server names the file itself (`tts_<text>_<time>.mp3`): rename it to `NN.mp3` straight away.
   4. Use only the speech and voice tools. Voice cloning, agents, phone calls and music cost money or act outside the project: only when the user asks.
+- **ElevenLabs is not set up yet:** when the user wants ElevenLabs and neither the MCP tools nor `ELEVENLABS_API_KEY` are available, do step 5 of `setup.md`.
 - **ElevenLabs without MCP (fallback).** Needs `ELEVENLABS_API_KEY` in the environment; never ask the user to paste the key into the chat or a file in the project. Per scene:
 
   ```bash

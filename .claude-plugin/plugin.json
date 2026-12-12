@@ -1,7 +1,7 @@
 {
   "name": "explainer-video",
   "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills: brand kit onboarding, choosing a kit per film, and the voice (local draft voice, own recording or ElevenLabs).",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "Apache-2.0",
   "keywords": [
     "hyperframes",
@@ -18,21 +18,5 @@
   "repository": "https://github.com/yvos/explainer-video",
   "dependencies": [
     "hyperframes@hyperframes"
-  ],
-  "userConfig": {
-    "elevenlabs_api_key": {
-      "type": "string",
-      "title": "ElevenLabs API key (optional)",
-      "description": "Only for the ElevenLabs voice. Leave empty to skip ElevenLabs.",
-      "sensitive": true
-    }
-  },
-  "mcpServers": {
-    "elevenlabs": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/elevenlabs-mcp.sh",
-      "env": {
-        "ELEVENLABS_API_KEY": "${user_config.elevenlabs_api_key}"
-      }
-    }
-  }
+  ]
 }

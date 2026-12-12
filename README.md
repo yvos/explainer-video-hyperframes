@@ -8,50 +8,31 @@ Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperfram
 - **Het draaiboek** volgt de stappen van HyperFrames, met een akkoord na elke stap: drie verhaallijnen, de regieaanwijzing, een storyboard met een beeld per scène, de vaste tekst voor de voice-over.
 - **De stem.** Drafts met een gratis stem op je Mac; de definitieve versie met ElevenLabs (optioneel, met je eigen abonnement) of een eigen opname.
 
-## Wat je nodig hebt
-
-- Claude Code of Codex.
-- Op een Mac met [Homebrew](https://brew.sh): `brew install git-lfs`. HyperFrames gebruikt Git LFS; zonder kan de installatie HyperFrames niet ophalen.
-
-De rest (HyperFrames, Node, FFmpeg, uv) regelt de plugin zelf bij het eerste gebruik. Hij vraagt eerst of hij mag installeren.
-
 ## Installeren
 
-**Claude Code**
+Je hebt Claude Code of Codex nodig. De rest doet de AI: je hoeft geen terminal te gebruiken.
 
-```bash
-claude plugin marketplace add heygen-com/hyperframes
-claude plugin marketplace add yvos/explainer-video
-claude plugin install explainer-video@explainer-video
-```
+Plak deze zin in Claude Code of Codex:
 
-HyperFrames wordt automatisch mee geïnstalleerd.
+> Installeer de plugin van https://github.com/yvos/explainer-video volgens INSTALL.md.
 
-**Codex**
+De AI kijkt wat er op je computer ontbreekt en stelt je een paar vragen:
 
-```bash
-codex plugin marketplace add yvos/explainer-video
-codex plugin add explainer-video@explainer-video
-```
+- of hij de ontbrekende onderdelen mag installeren (onder andere HyperFrames en FFmpeg);
+- of je ElevenLabs wilt gebruiken voor een natuurlijke, betaalde stem (kan ook later);
+- in welke taal je video's meestal zijn.
 
-De plugin installeert HyperFrames bij het eerste gebruik.
+Een paar dingen doe je zelf, de AI legt uit hoe:
 
-**Andere agents:** `npx skills add yvos/explainer-video`.
+- **Een mooie gratis stem downloaden op je Mac.** De AI opent de juiste instelling voor je.
+- **Een ElevenLabs-sleutel maken**, als je ElevenLabs wilt. De AI opent de pagina en een leeg tekstbestand waarin je de sleutel plakt. Zo komt de sleutel nooit in de chat.
+- **Het wachtwoord van je Mac**, als de AI Homebrew moet installeren.
 
-Start daarna een nieuwe sessie en vraag bijvoorbeeld: "Maak een uitlegvideo van dit document." De eerste keer loopt de plugin de installatie na:
-
-- wat ontbreekt, installeert hij;
-- gebruiksmeldingen aan HyperFrames zet hij uit;
-- hij helpt je met een draftstem;
-- en, als je dat wilt, met ElevenLabs.
+Gebruiksmeldingen aan HyperFrames zet de AI uit. Start daarna een nieuwe sessie.
 
 ## ElevenLabs (optioneel)
 
-1. Maak in ElevenLabs een API-sleutel (Developers › API Keys). Voor alleen spraak volstaan de rechten Text to Speech, Voices (lezen) en User (lezen).
-2. Geef de sleutel aan de plugin. Je typt hem zelf in, niet in de chat:
-   - **Claude Code:** de plugin brengt de officiële [ElevenLabs-MCP](https://github.com/elevenlabs/elevenlabs-mcp) mee. Typ `/plugin configure explainer-video@explainer-video`, vul de sleutel in en start een nieuwe sessie. Zonder sleutel staat ElevenLabs uit.
-   - **Codex:** `codex mcp add elevenlabs --env ELEVENLABS_API_KEY=<sleutel> -- uvx elevenlabs-mcp` in een terminal, daarna een nieuwe sessie.
-3. Kies een stem en voeg hem toe aan je eigen stemmen (zie hieronder).
+Wil je ElevenLabs later toevoegen, vraag dan: "Zet ElevenLabs aan voor mijn uitlegvideo's." De AI doet dan dezelfde stappen als bij de installatie.
 
 ### Een stem toevoegen
 
