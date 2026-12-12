@@ -11,40 +11,46 @@ Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperfram
 ## Wat je nodig hebt
 
 - Claude Code of Codex.
-- Node.js 22.19 of nieuwer en FFmpeg. Op een Mac: `brew install node ffmpeg git-lfs`.
-- Voor de gratis draftstem: een Mac met een Enhanced-stem in je taal. Systeeminstellingen › Toegankelijkheid › Gesproken materiaal › Systeemstem › Beheer stemmen. Voor Nederlands: Xander (Enhanced) of Claire (Enhanced).
-- Optioneel: een ElevenLabs-abonnement met een API-sleutel.
+- Op een Mac met [Homebrew](https://brew.sh): `brew install git-lfs`. HyperFrames gebruikt Git LFS; zonder kan de installatie HyperFrames niet ophalen.
+
+De rest (HyperFrames, Node, FFmpeg, uv) regelt de plugin zelf bij het eerste gebruik. Hij vraagt eerst of hij mag installeren.
 
 ## Installeren
-
-Eerst HyperFrames, dan deze plugin.
 
 **Claude Code**
 
 ```bash
 claude plugin marketplace add heygen-com/hyperframes
-claude plugin install hyperframes@hyperframes
 claude plugin marketplace add yvos/explainer-video
 claude plugin install explainer-video@explainer-video
 ```
 
+HyperFrames wordt automatisch mee geïnstalleerd.
+
 **Codex**
 
 ```bash
-codex plugin marketplace add heygen-com/hyperframes
-codex plugin add hyperframes@hyperframes
 codex plugin marketplace add yvos/explainer-video
 codex plugin add explainer-video@explainer-video
 ```
 
-**Andere agents:** `npx skills add heygen-com/hyperframes` en `npx skills add yvos/explainer-video`.
+De plugin installeert HyperFrames bij het eerste gebruik.
 
-Controleer daarna met `npx hyperframes doctor` of FFmpeg en Chrome gevonden worden.
+**Andere agents:** `npx skills add yvos/explainer-video`.
+
+Start daarna een nieuwe sessie en vraag bijvoorbeeld: "Maak een uitlegvideo van dit document." De eerste keer loopt de plugin de installatie na:
+
+- wat ontbreekt, installeert hij;
+- gebruiksmeldingen aan HyperFrames zet hij uit;
+- hij helpt je met een draftstem;
+- en, als je dat wilt, met ElevenLabs.
 
 ## ElevenLabs (optioneel)
 
 1. Maak in ElevenLabs een API-sleutel (Developers › API Keys). Voor alleen spraak volstaan de rechten Text to Speech, Voices (lezen) en User (lezen).
-2. Installeer de officiële [ElevenLabs-MCP](https://github.com/elevenlabs/elevenlabs-mcp) in je agent, met de sleutel in de instellingen van die server. Voorbeeld voor Claude Code: `claude mcp add elevenlabs -s user -e ELEVENLABS_API_KEY=<sleutel> -- uvx elevenlabs-mcp` (vereist [uv](https://docs.astral.sh/uv/)). Zonder MCP werkt het ook: zet `export ELEVENLABS_API_KEY=...` in `~/.zshrc`, dan gebruikt de agent de API rechtstreeks.
+2. Geef de sleutel aan de plugin. Je typt hem zelf in, niet in de chat:
+   - **Claude Code:** de plugin brengt de officiële [ElevenLabs-MCP](https://github.com/elevenlabs/elevenlabs-mcp) mee. Typ `/plugin configure explainer-video@explainer-video`, vul de sleutel in en start een nieuwe sessie. Zonder sleutel staat ElevenLabs uit.
+   - **Codex:** `codex mcp add elevenlabs --env ELEVENLABS_API_KEY=<sleutel> -- uvx elevenlabs-mcp` in een terminal, daarna een nieuwe sessie.
 3. Kies een stem en voeg hem toe aan je eigen stemmen (zie hieronder).
 
 ### Een stem toevoegen
@@ -74,7 +80,7 @@ Merkpakketten staan in `~/ExplainerVideo/brand-kits/`, per huisstijl een map. Ee
 
 ## Privacy
 
-Je huisstijlmateriaal en bronnen blijven op je eigen computer. De agent stuurt niets naar HeyGen of ElevenLabs zonder dat jij die keuze maakt. Wil je ook geen gebruiksgegevens naar HyperFrames sturen, zet dan `export HYPERFRAMES_NO_TELEMETRY=1` in `~/.zshrc`.
+Je huisstijlmateriaal en bronnen blijven op je eigen computer. De agent stuurt niets naar HeyGen of ElevenLabs zonder dat jij die keuze maakt. Gebruiksmeldingen aan HyperFrames staan standaard uit; de plugin zet ze bij de installatie uit met `hyperframes telemetry disable`.
 
 ## Licentie
 

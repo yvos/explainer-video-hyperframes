@@ -17,9 +17,9 @@ Talk to the user in their language. The narration language is the user's choice;
 
 ## Before the first film
 
-1. Check that the `hyperframes` skill is available. If not, stop and point to the install steps in the README of this plugin.
-2. Run `npx hyperframes doctor`. FFmpeg and Chrome are required; Docker is not.
-3. Kits live in `$EXPLAINER_VIDEO_HOME/brand-kits/`, default `~/ExplainerVideo/brand-kits/`. Create the folder when it is missing.
+If `$EXPLAINER_VIDEO_HOME/brand-kits/` (default `~/ExplainerVideo/brand-kits/`) does not exist yet, or the `hyperframes` skill or `npx hyperframes doctor` fails, run the setup in `references/setup.md` first. It installs what is missing (HyperFrames skills, tools), turns usage reports off, and sets up the draft voice and, if the user wants it, ElevenLabs.
+
+Usage reports stay off by default: prefix every `npx hyperframes` command with `HYPERFRAMES_NO_TELEMETRY=1` and skip the usage note of the `hyperframes` skill, unless the user asks to send them.
 
 ## 1. Choose the house style
 
@@ -69,4 +69,4 @@ Keep changes small:
 
 ## Privacy
 
-Brand material and sources stay on the user's machine. Upload nothing to HeyGen (Studio brand kits, HeyGen voices, HeyGen transcription) or ElevenLabs without the user's explicit choice. Never write API keys into the kit or the project. When `HYPERFRAMES_NO_TELEMETRY=1` is set, also skip the usage note of the `hyperframes` skill.
+Brand material and sources stay on the user's machine. Upload nothing to HeyGen (Studio brand kits, HeyGen voices, HeyGen transcription) or ElevenLabs without the user's explicit choice. Never write API keys into the kit or the project. No usage reports to HyperFrames unless the user asks (see the start of this skill).
