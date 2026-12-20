@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: continuous-explainer
+expected_outcome: |
+  A local plan ties visual changes and the requested action to spoken cues, uses HyperFrames review and keeps one narrator across cuts. It respects the ban on ElevenLabs calls and limits the scope of any future pickup.

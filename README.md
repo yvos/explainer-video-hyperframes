@@ -2,10 +2,11 @@
 
 Uitlegvideo's met voice-over in je eigen huisstijl, gemaakt door je AI-agent (Claude Code of Codex). Je geeft een bron (een document, projectplan, interview, presentatie of je eigen script) en bespreekt het draaiboek met de agent. Daarna maakt de agent de film.
 
-Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperframes), open source van HeyGen. Deze plugin voegt alleen toe wat HyperFrames openlaat:
+Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperframes), open source van HeyGen. De plugin sluit aan op de werkwijze van HyperFrames.
 
 - **Merkpakketten.** Bij het eerste gebruik maak je een merkpakket van je huisstijl: handboek, PowerPoint-template, logo's, lettertypes of, als er niets anders is, je website. Je kunt meerdere huisstijlen hebben; per film kies je er een.
-- **Het draaiboek** volgt de stappen van HyperFrames, met een akkoord na elke stap: drie verhaallijnen, de regieaanwijzing, een storyboard met een beeld per scène, de vaste tekst voor de voice-over.
+- **Het draaiboek** volgt de stappen van HyperFrames, standaard met een akkoord na elke stap: drie verhaallijnen, de regieaanwijzing, een storyboard met een beeld per shot (een scène kan meerdere shots hebben), de vaste tekst voor de voice-over.
+- **Beeldregie.** Je kunt een voorbeeldfilm meegeven. De agent bekijkt hoe die de aandacht stuurt en controleert in de nieuwe film of de acties uit het draaiboek zichtbaar zijn. De agent test de aanpak eerst in de lastigste scène.
 - **De stem.** Drafts met een gratis stem op je Mac; de definitieve versie met ElevenLabs (optioneel, met je eigen abonnement) of een eigen opname.
 
 ## Installeren
@@ -47,7 +48,11 @@ Gebruikt de agent een stem die je nog niet hebt toegevoegd, dan meldt ElevenLabs
 
 Op het gratis abonnement (10.000 tekens per maand) mag je de audio alleen niet-commercieel gebruiken, met vermelding van ElevenLabs.
 
-ElevenLabs rekent per teken. De agent zegt vooraf hoeveel tekens het script heeft, en maakt bij een wijziging alleen de gewijzigde scènes opnieuw.
+Als je geen ElevenLabs-tegoed wilt gebruiken, slaat de agent alle ElevenLabs-aanroepen over.
+
+Bij gebruik van ElevenLabs telt de agent vooraf de tekens van de spreektekst. Waar mogelijk maakt hij één doorlopende opname met vaste steminstellingen. Bij langere teksten kiest hij pauzes tussen onderwerpen als knippunten. HyperFrames gebruikt de opname en de woordtijden voor de montage. Zo kan het beeld wisselen terwijl de verteller doorpraat.
+
+Dezelfde stem kan per opname anders klinken. Je krijgt luisterpunten voor de overgangen en voor het begin, midden en einde van de film. Bij een tekstwijziging maakt de agent alleen de benodigde passage opnieuw, met controle van beide aansluitingen. Voor een extra betaalde proef of een ruimere heropname vraagt hij eerst toestemming.
 
 ## Gebruiken
 
