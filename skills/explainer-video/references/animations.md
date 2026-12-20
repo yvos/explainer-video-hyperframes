@@ -1,12 +1,12 @@
 # Reusable animation in HyperFrames
 
-Use this during shot planning and review. Keep HyperFrames responsible for the composition, timeline and export. Use the [selected interface](desktop.md). Apply the upstream registry and media guidance for provenance and dependencies without launching standalone tools on the desktop route.
+Use this during shot planning and review. Keep HyperFrames responsible for the composition, timeline and export. Follow the installed `hyperframes-registry` and `media-use` skills, including their launcher, dependency and provenance rules.
 
 ## Choose by action
 
 Start from the approved story. A reusable block needs to suit both the action and the selected visual direction. In the shot description name the object, the change the viewer must see and the final state. A spinning arrow cannot demonstrate that a parcel changed destination. Reuse an existing project choice for the same action unless it failed review. Respect explicitly requested assets. For a new choice, search in this order and stop at the first good fit:
 
-1. **HyperFrames Registry.** Search the available app catalog or approved local registry with a generic action such as "compare two values". Check dependencies, notices and editable parameters. A search result is not an installed asset. If catalog search or import is unavailable, state that and move to the next source. Never install a CLI to fill the gap.
+1. **HyperFrames Registry.** Use `catalog --query` with a generic English action such as "compare two values" or "animated decision tree". Inspect the result, its dependencies and any third-party notices. Use the registry's `add` and wiring instructions for a selected block or component. Keep editable parameters. A search result is not an installed asset.
 2. **Chosen brand kit.** Check its local `animations/` entries by action, object and approved visual language. Confirm that the package is intact and the rights still cover this project. Copy only the selected version and dependencies into the project. Preserve the editable source in the kit.
 3. **Free external motion.** Use the media workflow for a specific gap. Consider [useAnimations](https://useanimations.com/lottie-icons) for small actions, [LottieFiles Free](https://lottiefiles.com/free-animations) for illustrations and [Lordicon Free](https://lordicon.com/pricing) when its credit requirements fit. Search with generic public terms. Never upload the script, brand kit, client names or reference footage for a search.
 4. **Custom HyperFrames animation.** If the available items cannot show the action faithfully, animate it in the existing composition with the approved illustration and motion from `SPEC.md` and the kit's brand rules. For [style studies](visual-style.md), apply the proposed direction for each variant. Reuse the same object across shots when that helps the viewer.

@@ -1,42 +1,58 @@
 # Setup
 
-Use the user's language. Run the authorized installation yourself. Do not ask the user to type commands. Check what is present first. During an update, preserve current connections, kits and voice choices. Skip onboarding questions that have already been answered. For a planning-only task, skip setup.
+The user should not need a terminal. You (the agent) run every command yourself, explain in one plain sentence what each step is for, and ask the user only simple questions they can answer with yes or no or a short choice. Never ask the user to type a command. Answer in the user's language.
 
-## 1. Check the desktop app
+Use this file in two situations:
 
-Use [the desktop workflow](desktop.md) by default. Check for the local HyperFrames desktop MCP tools and test with `project_list`. If unavailable, check whether the app is installed and running. Launch it when permitted. When missing, offer the official [HyperFrames desktop app](https://hyperframes.studio/) and get permission for any additional installation.
+- **Installation:** the user asked to install this plugin from its GitHub page (`INSTALL.md` sent you here). Do all steps.
+- **First use, or a check fails:** the skill sent you here because the brand-kit folder is missing, the `hyperframes` skill is missing or `npx hyperframes doctor` fails. Do only the steps that are not yet done.
 
-Use the app's local connection for the intended host. Reuse an existing connection. For a new connection, use the app's supported connection flow for that host, observing its credential handling and configuration scope. Keep credentials out of chat, projects, logs and plugin manifests. Never silently replace another connection. If the host needs a new session to load tools, explain that. Distinguish an installed plugin from a verified connection.
+## 0. Ask first, then work
 
-The desktop app supplies its own HyperFrames guide and renderer. Do not run a standalone launcher, package installer, diagnostic, telemetry command or preview server as part of this setup. Do not require a separate HyperFrames plugin. Keep any existing upstream plugin available. For an explicit CLI request only, see [standalone](standalone.md).
+Find out what is missing (steps 1 and 2) before asking anything. Then ask, in one message:
 
-## 2. Install or update this plugin
+1. "To make videos I need to install: <list of what is missing, in plain words>. OK?" (skip when nothing is missing)
+2. "Do you want to use ElevenLabs for a natural, paid voice? You can also add it later." (yes / no / later)
+3. "In which language will your videos usually be spoken?" (default: the language the user writes in)
 
-Check the host's installed plugins and marketplaces. Add only a missing marketplace. Run the matching installation command for a new installation.
+Work through the rest without further questions, except where a step below says the user has to do something themselves.
 
-- Claude Code
+## 1. Tools
+
+Check: `uname -s`, `brew --version`, `git lfs version`, `node --version` (22.19 or newer), `ffmpeg -version`, `uvx --version`.
+
+- **macOS:** install what is missing with Homebrew: `brew install git-lfs node ffmpeg uv` (only the missing ones). Without Homebrew, install it first with the official command from brew.sh; it asks for the Mac password in the terminal window, so tell the user that a password prompt will appear and that it is safe.
+- **Windows or Linux:** use the system package manager (winget, apt, dnf). If you cannot, give the user the download pages (git-lfs.com, nodejs.org, ffmpeg.org, docs.astral.sh/uv) and wait.
+- Chrome for rendering is fetched by HyperFrames itself; Docker is not needed.
+
+## 2. Plugins
+
+HyperFrames needs Git LFS (step 1) before it can be installed.
+
+- **Claude Code:**
   ```bash
+  claude plugin marketplace add heygen-com/hyperframes
   claude plugin marketplace add yvos/explainer-video
   claude plugin install explainer-video@explainer-video
   ```
-- Codex
+  HyperFrames is installed automatically as a dependency. Check with `claude plugin list`.
+- **Codex:**
   ```bash
+  codex plugin marketplace add heygen-com/hyperframes
+  codex plugin add hyperframes@hyperframes
   codex plugin marketplace add yvos/explainer-video
   codex plugin add explainer-video@explainer-video
   ```
+- **Other agents:** `npx skills add heygen-com/hyperframes` and `npx skills add yvos/explainer-video`.
 
-For an update, refresh only this marketplace. Use `claude plugin marketplace update explainer-video` then `claude plugin update explainer-video@explainer-video` or `codex plugin marketplace upgrade explainer-video` then `codex plugin add explainer-video@explainer-video`. Verify version and enabled status with `claude plugin list` or `codex plugin list --marketplace explainer-video --json`. Recheck the desktop connection. Installing this plugin never grants permission to use a paid service.
+## 3. No usage reports
 
-## 3. Optional tools and preferences
-
-Check only dependencies needed for the chosen task. The local visual-style helper uses Node.js. Audio conversion or export inspection can use FFmpeg and FFprobe. Ask before installing missing tools. Do not invoke the standalone HyperFrames CLI to locate them. Send no usage events. The app manages its own privacy settings separately.
-
-On first use, ask only for missing preferences such as narration language and whether the user wants a free draft or their own recording. Skip all ElevenLabs setup and calls for offline, testing or no-credit work. Use step 5 only for an explicitly requested ElevenLabs setup.
+Run `npx hyperframes telemetry disable` and check with `npx hyperframes telemetry status`. Tell the user in one line that HyperFrames will not send usage reports. Only turn it on when the user explicitly asks.
 
 ## 4. Draft voice
 
 - **macOS:** check `say -v '?'` for an Enhanced or Premium voice in the chosen language. If there is none, the user has to download one; you cannot. Open the settings for them with `open "x-apple.systempreferences:com.apple.Accessibility-Settings.extension"` and tell them the path: Spoken Content › System Voice › Manage Voices › <language> › a voice marked Enhanced or Premium (for Dutch: Xander or Claire). Check again when they say it is done. Until then the basic voice works for a first draft.
-- **Windows or Linux:** check for a suitable local voice or offer an existing recording.
+- **Windows or Linux:** there is no free built-in voice that sounds good enough. Tell the user the options: ElevenLabs, or recording the text themselves.
 
 ## 5. ElevenLabs (only when the user said yes)
 
@@ -44,7 +60,7 @@ On first use, ask only for missing preferences such as narration language and wh
 2. **Hand over the key without the chat.** The key must never appear in the conversation. Use the first that applies:
    - The host has its own secret dialog (for example T3 Code's `request_secret`): use it and add the MCP server through the host.
    - Otherwise: create an empty file `~/.explainer-video-key`, open it in a text editor for the user (`open -e ~/.explainer-video-key` on macOS), and ask them to paste the key, save and close it. Do not print the file.
-3. **Add the official ElevenLabs MCP server** with the key from the file only if you used the temporary file route. Check that uvx is available first. Skip these commands when the host handled the secret.
+3. **Add the official ElevenLabs MCP server** with the key from the file, then delete the file:
    - Claude Code: `claude mcp add elevenlabs -s user -e ELEVENLABS_API_KEY="$(cat ~/.explainer-video-key)" -- uvx elevenlabs-mcp`
    - Codex: `codex mcp add elevenlabs --env ELEVENLABS_API_KEY="$(cat ~/.explainer-video-key)" -- uvx elevenlabs-mcp`
    - Then `rm ~/.explainer-video-key`.
@@ -56,4 +72,4 @@ Create `$EXPLAINER_VIDEO_HOME/brand-kits/` (default `~/ExplainerVideo/brand-kits
 
 ## 7. Finish
 
-Report the installed version, which hosts are enabled, the desktop connection test and any outstanding steps. Mention a new session only when needed.
+Summarise in a few lines what was installed, what the user did themselves and what is still open. Then say: "Start a new session (or restart the app) and ask, for example: 'Make an explainer video of this document.' The first time, I'll make your house style with you."

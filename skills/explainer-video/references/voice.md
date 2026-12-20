@@ -34,8 +34,8 @@ The voice reads the spoken text, the screen shows the written text. `pronunciati
 ## Draft voices
 
 - **macOS `say`:** `say -v "<voice>" -r <rate> -o assets/vo/NN.aiff -f spoken-NN.txt`, then `ffmpeg -i assets/vo/NN.aiff assets/vo/NN.wav`. Check `say -v '?'` for the voice. Enhanced and Premium voices sound much better; the user downloads them in System Settings › Accessibility › Spoken Content › System Voice › Manage Voices. For Dutch: Xander or Claire.
-- **Kokoro:** use only when already available locally and supported for the language. Skip for Dutch.
-- **Not on a Mac and no supported language:** ask for a recording or another approved local draft option.
+- **Kokoro:** `npx hyperframes tts`, local and free, for the languages it supports. It has no Dutch.
+- **Not on a Mac and no supported language:** ask for a recording (see below), or go straight to the final voice.
 
 ## Final voices
 
@@ -63,9 +63,18 @@ For a dry run, offline work or a no-credit instruction, only plan locally. Skip 
 
 ## Timing and review with HyperFrames
 
-On [desktop](desktop.md), use existing local project recordings or `media_import` for a new local recording. Read the actual asset path and duration. Place the recording on the HyperFrames timeline as an audio clip with a stable ID, start, duration and track. Reuse the approved take across shots. Never send recording text back to speech synthesis for alignment. For an explicitly chosen standalone workflow, use its recording import instructions.
+Use `media-use` and its audio reference. Pass external takes as recording lines with stable IDs, project-relative paths and no TTS text. For example, the voice-only request for a single source can be:
 
-Keep the provider provenance and the source word times in seconds. Use available local transcription for gaps, with a multilingual model for Dutch. When timings cannot be verified locally, mark estimates for review. Do not upload audio to fill gaps. Map the words back to `SCRIPT.md` in sequence. Check uncertain words, numbers, names and the first and last phrase of every passage. Report unmatched words with listening timecodes. Use written spelling in captions. Keep a continuous master on the timeline and time visuals to it. Avoid repeated audio or inserted silence at slide cuts.
+```json
+{
+  "lang": "nl",
+  "speed": 1,
+  "lines": [{ "id": "narrator", "audio": "assets/vo/take-01/master.mp3" }],
+  "bgm": { "mode": "none" }
+}
+```
+
+If local word times are available, supply them in the recording line’s `words` array with a `text` field and `start` and `end` times in seconds. Use the installed launcher and audio helper’s voice-only mode (`--only tts`) for this import. Leave music and effects to the film's sound plan. Verify every expected ID, recording source, duration and word coverage in `audio_meta.json`. Retain the actual ElevenLabs provenance even when the import says recording. Use local HyperFrames transcription for missing timings, with a multilingual model for Dutch. Map the words back to `SCRIPT.md` in sequence. Check uncertain words, numbers, names and the first and last phrase of every passage. Report unmatched words with listening timecodes. Use written spelling in captions. Keep a continuous master on the timeline and time visuals to it. Avoid repeated audio or inserted silence at slide cuts.
 
 In `REVIEW.md`, give listening timecodes for the beginning, middle, end and both sides of each take boundary. Compare similar spoken phrases for pitch, pace, warmth, breathiness and volume against the reference. Include short local excerpts for side-by-side listening when possible. Flag audible changes in delivery separately from loudness issues. Gain adjustment alone cannot correct a change of register. When listening is unavailable, state that the listening check remains open. Transcript and level checks cannot establish tone.
 
