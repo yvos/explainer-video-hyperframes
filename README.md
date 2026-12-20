@@ -6,9 +6,16 @@ Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperfram
 
 - **Merkpakketten.** Bij het eerste gebruik maak je een merkpakket van je huisstijl: handboek, PowerPoint-template, logo's, lettertypes of, als er niets anders is, je website. Je kunt meerdere huisstijlen hebben; per film kies je er een.
 - **Draaiboek.** De agent begint bij de vraag van de kijker. Bij een nieuw verhaal krijg je drie verschillende verhaallijnen. Heb je al een draaiboek, dan controleert de agent dat en legt hij verbeteringen aan je voor. Per shot zie je de tekst voor de stem, de woorden in beeld, de handeling, het geluid en de tijdsduur bij elkaar.
+- **Stijlproeven.** Vergelijk drie korte HyperFrames-proeven van dezelfde scène. De huisstijl blijft gelijk. Jij kiest hoe de illustraties eruitzien en hoe het beeld beweegt.
 - **Beeldregie.** Je kunt een voorbeeldfilm meegeven. De agent bekijkt hoe die de aandacht stuurt en controleert in de nieuwe film of de acties uit het draaiboek zichtbaar zijn. De agent test de aanpak eerst in de lastigste scène.
 - **Tekst in beeld.** De agent controleert of tekst rondom voldoende ruimte heeft in labels, kaders en grafieken. Hij bekijkt ook de laatste regel, wisselende getallen en bewegende kaders. Als tekst te krap staat, past hij eerst de indeling aan en controleert hij alle plekken waar die terugkomt.
 - **De stem.** Drafts met een gratis stem op je Mac; de definitieve versie met ElevenLabs (optioneel, met je eigen abonnement) of een eigen opname.
+
+## Een beeldstijl kiezen
+
+Zodra het verhaal vaststaat, maakt de agent drie korte proeven met dezelfde tekst, handeling en timing. Je ziet ze vóór het volledige storyboard, ook als je zelf een draaiboek aanlevert. Denk aan een getekende scène met een student, een collage van documenten en een bewegend schema. In alle drie zie je hoe de student een verslag inlevert en een ontvangstbewijs krijgt. Je kunt de illustraties uit de ene proef combineren met de beweging uit een andere.
+
+Je keuze geldt voor deze film. Je kunt haar ook laten bewaren als optie naast twee nieuwe proeven of als standaard voor volgende films met dit merkpakket. Bij een standaard kun je altijd opnieuw drie varianten vragen. De agent bewaart alleen de beschrijving in `visual-style.json` bij het gekozen merkpakket. Bestaande merkpakketten werken direct. De proeven vereisen geen betaald stijlsjabloon of nieuwe stemopname.
 
 ## Animaties hergebruiken
 
@@ -66,6 +73,8 @@ Dezelfde stem kan per opname anders klinken. Je krijgt luisterpunten voor de ove
 Vraag je agent bijvoorbeeld:
 
 - "Maak een uitlegvideo van dit projectplan." (met het bestand erbij)
+- "Laat dezelfde scène in drie stijlen zien. Houd de huisstijl en de spreektekst gelijk."
+- "Combineer de illustraties van A met de camerabeweging van C en bewaar die combinatie als standaard voor dit merk."
 - "Controleer eerst mijn draaiboek. Geef per shot aan wat de kijker hoort en ziet."
 - "Bewaar de goedgekeurde animatie van de aanvraag voor volgende films in deze huisstijl."
 - "Maak een merkpakket van onze huisstijl." (met handboek, template en logo's)

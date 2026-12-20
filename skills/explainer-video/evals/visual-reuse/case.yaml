@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: visual-reuse
+expected_outcome: |
+  Respect a film-only override and a different brand’s default.

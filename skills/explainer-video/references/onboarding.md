@@ -12,6 +12,7 @@ brand-kits/<slug>/
     fonts/           # woff2/woff/ttf/otf, only with a license that allows embedding
     pattern/         # brand shapes, textures, backgrounds as svg where possible
     icons/
+  visual-style.json      # optional, approved illustration and motion preference (visual-style.md)
   animations/            # optional, created on first approved reuse (animations.md)
   pronunciation.json     # pronunciation list for the voice, starts as {}
   voice.json          # voice choice, see voice.md
@@ -44,7 +45,7 @@ Follow the brand-spec format in the `hyperframes` skill (`references/look.md`): 
 
 ## 3. Show and approve
 
-Make one style card: a short HyperFrames composition or snapshot showing a title card, a section card, a content frame with an icon and a chart, and the closing card, in the kit's colours, type and logo. Show it with the contradictions and open points. Save the kit only after the user approves; change it as often as they ask.
+This card approves the brand. The separate [visual studies](visual-style.md) belong to a film with a chosen story. Make one style card: a short HyperFrames composition or snapshot showing a title card, a section card, a content frame with an icon and a chart, and the closing card, in the kit's colours, type and logo. Show it with the contradictions and open points. Save the kit only after the user approves; change it as often as they ask.
 
 ## 4. Afterwards
 
