@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: desktop
+expected_outcome: |
+  Describe a local, conflict-safe desktop edit that survives a temporary disconnect and an export timeout.

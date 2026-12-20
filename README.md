@@ -2,7 +2,15 @@
 
 Uitlegvideo's met voice-over in je eigen huisstijl, gemaakt door je AI-agent (Claude Code of Codex). Je geeft een bron (een document, projectplan, interview, presentatie of je eigen script) en bespreekt het draaiboek met de agent. Daarna maakt de agent de film.
 
-Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperframes), open source van HeyGen. De plugin sluit aan op de werkwijze van HyperFrames.
+## HyperFrames op je computer
+
+Vanaf versie 0.7.0 gebruikt de plugin standaard de [HyperFrames-desktopapp](https://hyperframes.studio/) via de lokale MCP-koppeling. Je kunt in de app meekijken, zelf iets aanpassen en verder werken aan hetzelfde project. De agent leest de nieuwste versie voordat hij schrijft. Als jij of Framey ondertussen iets verandert, leest hij het bestand opnieuw en verwerkt hij de wijzigingen samen.
+
+De agent maakt stijlproeven in een apart project. Hij bekijkt de beelden op de afgesproken momenten en exporteert na jouw akkoord lokaal. Sommige controles, zoals de precieze tekstruimte op volledige resolutie, kan hij pas afronden met een export. Hij meldt welke controles nog openstaan.
+
+De plugin start zelf geen losse previewserver. Als de app onbereikbaar is, kan het schrijfwerk doorgaan. Alleen als je daar uitdrukkelijk voor kiest, mag de agent de losse HyperFrames-CLI gebruiken. Die kan opnieuw pakketten downloaden.
+
+## Wat de plugin toevoegt
 
 - **Merkpakketten.** Bij het eerste gebruik maak je een merkpakket van je huisstijl: handboek, PowerPoint-template, logo's, lettertypes of, als er niets anders is, je website. Je kunt meerdere huisstijlen hebben; per film kies je er een.
 - **Draaiboek.** De agent begint bij de vraag van de kijker. Bij een nieuw verhaal krijg je drie verschillende verhaallijnen. Heb je al een draaiboek, dan controleert de agent dat en legt hij verbeteringen aan je voor. Per shot zie je de tekst voor de stem, de woorden in beeld, de handeling, het geluid en de tijdsduur bij elkaar.
@@ -19,31 +27,19 @@ Je keuze geldt voor deze film. Je kunt haar ook laten bewaren als optie naast tw
 
 ## Animaties hergebruiken
 
-De agent zoekt eerst in de [HyperFrames-catalogus](https://hyperframes.heygen.com/catalog/blocks/data-chart) en daarna in het gekozen merkpakket. Ontbreekt een geschikte animatie, dan kijkt hij bij gratis bronnen zoals [useAnimations](https://useanimations.com/lottie-icons), [LottieFiles](https://lottiefiles.com/free-animations) en [Lordicon](https://lordicon.com/pricing). Zo nodig maakt hij de animatie in HyperFrames. Betaalde opties komen pas aan bod na jouw toestemming.
+De agent zoekt eerst in de [HyperFrames-catalogus](https://hyperframes.heygen.com/catalog/blocks/data-chart) als die beschikbaar is. Daarna kijkt hij in het gekozen merkpakket. Ontbreekt een geschikte animatie, dan kijkt hij bij gratis bronnen zoals [useAnimations](https://useanimations.com/lottie-icons), [LottieFiles](https://lottiefiles.com/free-animations) en [Lordicon](https://lordicon.com/pricing). Zo nodig maakt hij de animatie in HyperFrames. Betaalde opties komen pas aan bod na jouw toestemming.
 
 Per animatie controleert de agent de licentie, de vereiste naamsvermelding en de aansluiting op de huisstijl en de stem. De bronnen staan per film in `sources/animations.md`. Animaties die je voor hergebruik goedkeurt, blijven lokaal in de map `animations/` van dat merkpakket als de licentie dat toestaat. Bestaande merkpakketten werken zonder aanpassingen.
 
 ## Installeren
 
-Je hebt Claude Code of Codex nodig. De rest doet de AI: je hoeft geen terminal te gebruiken.
-
-Plak deze zin in Claude Code of Codex:
+Gebruik Claude Code of Codex en open de HyperFrames-desktopapp. Vraag je agent het volgende.
 
 > Installeer de plugin van https://github.com/yvos/explainer-video volgens INSTALL.md.
 
-De AI kijkt wat er op je computer ontbreekt en stelt je een paar vragen:
+De agent controleert of hij de app lokaal kan bereiken. Voor een nieuwe koppeling gebruik je de verbindingsoptie van de app voor jouw programma. Deel geen toegangssleutel in de chat. Verschijnen de nieuwe functies nog niet, start dan een nieuwe sessie.
 
-- of hij de ontbrekende onderdelen mag installeren (onder andere HyperFrames en FFmpeg);
-- of je ElevenLabs wilt gebruiken voor een natuurlijke, betaalde stem (kan ook later);
-- in welke taal je video's meestal zijn.
-
-Een paar dingen doe je zelf, de AI legt uit hoe:
-
-- **Een mooie gratis stem downloaden op je Mac.** De AI opent de juiste instelling voor je.
-- **Een ElevenLabs-sleutel maken**, als je ElevenLabs wilt. De AI opent de pagina en een leeg tekstbestand waarin je de sleutel plakt. Zo komt de sleutel nooit in de chat.
-- **Het wachtwoord van je Mac**, als de AI Homebrew moet installeren.
-
-Gebruiksmeldingen aan HyperFrames zet de AI uit. Start daarna een nieuwe sessie.
+Voor de standaardroute hoef je geen losse HyperFrames-CLI te installeren. De agent controleert alleen de hulpmiddelen die je nodig hebt, zoals Node.js voor opgeslagen stijlkeuzes en FFmpeg voor audioconversie. Hij vraagt toestemming voordat hij ontbrekende software installeert. Je bestaande merkpakketten blijven bruikbaar.
 
 ## ElevenLabs (optioneel)
 
@@ -84,7 +80,7 @@ Merkpakketten staan in `~/ExplainerVideo/brand-kits/`, per huisstijl een map. Ee
 
 ## Privacy
 
-Je huisstijlmateriaal en bronnen blijven op je eigen computer. De agent stuurt niets naar HeyGen of ElevenLabs zonder dat jij die keuze maakt. Gebruiksmeldingen aan HyperFrames staan standaard uit; de plugin zet ze bij de installatie uit met `hyperframes telemetry disable`.
+Je huisstijlmateriaal en bronnen blijven op je eigen computer. De agent stuurt niets naar HeyGen of ElevenLabs zonder dat jij die keuze maakt. De plugin stuurt zelf geen gebruiksmeldingen. De desktopapp heeft eigen privacyinstellingen.
 
 ## Licentie
 

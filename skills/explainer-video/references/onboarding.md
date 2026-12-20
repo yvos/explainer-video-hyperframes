@@ -29,10 +29,10 @@ Ask once for whatever exists, in this order of value, and accept anything:
 4. Font files and their license.
 5. Brand shapes, icons, photography rules.
 6. Existing videos in the house style.
-7. The website: `npx hyperframes capture <url> -o capture --json`. Use this as the fallback when there is little else.
+7. An approved public website when little else is available. Use an available app capture tool or inspect the supplied page through the host. For offline work use local screenshots.
 8. A description in words.
 
-Read documents with the agent's normal document skills (pdf, pptx, docx). A pptx is a zip: the theme (`ppt/theme/theme1.xml`) holds the colour and font scheme, `ppt/slideLayouts/` the layouts and `ppt/media/` the logos and shapes. Figma: use the `hyperframes:figma` skill.
+Read documents with the agent's normal document skills (pdf, pptx, docx). A pptx is a zip: the theme (`ppt/theme/theme1.xml`) holds the colour and font scheme, `ppt/slideLayouts/` the layouts and `ppt/media/` the logos and shapes. For Figma, use available HyperFrames guidance or supplied exports. Keep the chosen interface.
 
 ## 2. Write `DESIGN.md`
 

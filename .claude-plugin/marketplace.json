@@ -7,13 +7,10 @@
     {
       "name": "explainer-video",
       "source": "./",
-      "description": "Explainer videos in your own house style, on top of HyperFrames.",
+      "description": "Explainer videos in your own house style with the HyperFrames desktop app.",
       "category": "productivity",
       "license": "Apache-2.0"
     }
   ],
-  "description": "Explainer videos in your own house style, on top of HyperFrames.",
-  "allowCrossMarketplaceDependenciesOn": [
-    "hyperframes"
-  ]
+  "description": "Explainer videos in your own house style with the HyperFrames desktop app."
 }
