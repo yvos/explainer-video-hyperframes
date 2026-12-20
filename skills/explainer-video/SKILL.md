@@ -56,6 +56,7 @@ Use these milestones when applicable, with approval after each unless the user h
 
 ### Review the draaiboek before animation
 
+- Before showing a visual board, verify that every label fits its intended shape with clear space on all four sides. Follow [Text inside shapes](references/text-fit.md) for a new or reused layout. Start with the widest and tallest real content.
 - At the existing storyboard review, show the user the shots in order with the narration, screen words, action, sound and estimated time together. Use the HyperFrames board for this, keeping its frame order and deriving the displayed words from the plan. For a text-only request, present the same information in a compact table. Avoid a second editable copy of the script.
 - Read the narration alone for flow, unexplained terms and the answer to the opening question. Then trace the pictures alone. For each change of subject, can the viewer see what happened, why it matters and how it leads to the next shot? Give essential comparisons their own readable moment. Remove redundant labels or split overloaded shots before proposing the board.
 - Apply these checks to supplied scripts too. Keep approved wording and order intact. Flag factual conflicts, missing links and timing problems with a concrete suggestion at the existing review step. Distinguish suggestions from approved changes. Verify that every required action has a shot and every spoken passage is covered once. Mark new narration as draft until approved or authorized for autonomous completion. Before production, reconcile the narration, shot order and timing across the plan, board and script. After recording, update estimated timings to the actual voice cues.
@@ -77,6 +78,8 @@ Follow `references/voice.md`. In short: draft voice first (free, local), the fin
 Follow the `hyperframes` build and review workflow. Mark the important changes of focus for the HyperFrames review (`data-beat` where supported). Align the approved shots and their reading windows to the actual voice cues. Update timings after a voice change.
 
 Before repeating a layout across the film, build the most demanding multi-shot scene and review its timing at normal speed or with timed frame sequences. Check that the focal point follows the narration and earlier details fade or leave once they stop helping. Carry fixes into similar scenes.
+
+Repeat the [text fit check](references/text-fit.md) at the actual reading times for every distinct label and layout, including moving or resized blocks. Check native-size crops even when HyperFrames reports no overflow. Fix the shared source and recheck every affected instance before delivery.
 
 Run `npx hyperframes check --json` and the HyperFrames visual review with `npx hyperframes snapshot --review` (`references/review.md` in that skill). Compare the shots to the approved storyboard, including actions in the prose. Inspect before, during and after each key action. Check the sequence without narration or captions against the intended reads. For a comparison, check the labels, scale and conclusion together at viewing size. Fix missing actions or misleading intermediate states even when the technical checks pass.
 
