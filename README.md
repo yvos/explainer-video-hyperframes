@@ -5,9 +5,15 @@ Uitlegvideo's met voice-over in je eigen huisstijl, gemaakt door je AI-agent (Cl
 Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperframes), open source van HeyGen. De plugin sluit aan op de werkwijze van HyperFrames.
 
 - **Merkpakketten.** Bij het eerste gebruik maak je een merkpakket van je huisstijl: handboek, PowerPoint-template, logo's, lettertypes of, als er niets anders is, je website. Je kunt meerdere huisstijlen hebben; per film kies je er een.
-- **Het draaiboek** volgt de stappen van HyperFrames, standaard met een akkoord na elke stap: drie verhaallijnen, de regieaanwijzing, een storyboard met een beeld per shot (een scène kan meerdere shots hebben), de vaste tekst voor de voice-over.
+- **Draaiboek.** De agent begint bij de vraag van de kijker. Bij een nieuw verhaal krijg je drie verschillende verhaallijnen. Heb je al een draaiboek, dan controleert de agent dat en legt hij verbeteringen aan je voor. Per shot zie je de tekst voor de stem, de woorden in beeld, de handeling, het geluid en de tijdsduur bij elkaar.
 - **Beeldregie.** Je kunt een voorbeeldfilm meegeven. De agent bekijkt hoe die de aandacht stuurt en controleert in de nieuwe film of de acties uit het draaiboek zichtbaar zijn. De agent test de aanpak eerst in de lastigste scène.
 - **De stem.** Drafts met een gratis stem op je Mac; de definitieve versie met ElevenLabs (optioneel, met je eigen abonnement) of een eigen opname.
+
+## Animaties hergebruiken
+
+De agent zoekt eerst in de [HyperFrames-catalogus](https://hyperframes.heygen.com/catalog/blocks/data-chart) en daarna in het gekozen merkpakket. Ontbreekt een geschikte animatie, dan kijkt hij bij gratis bronnen zoals [useAnimations](https://useanimations.com/lottie-icons), [LottieFiles](https://lottiefiles.com/free-animations) en [Lordicon](https://lordicon.com/pricing). Zo nodig maakt hij de animatie in HyperFrames. Betaalde opties komen pas aan bod na jouw toestemming.
+
+Per animatie controleert de agent de licentie, de vereiste naamsvermelding en de aansluiting op de huisstijl en de stem. De bronnen staan per film in `sources/animations.md`. Animaties die je voor hergebruik goedkeurt, blijven lokaal in de map `animations/` van dat merkpakket als de licentie dat toestaat. Bestaande merkpakketten werken zonder aanpassingen.
 
 ## Installeren
 
@@ -59,6 +65,8 @@ Dezelfde stem kan per opname anders klinken. Je krijgt luisterpunten voor de ove
 Vraag je agent bijvoorbeeld:
 
 - "Maak een uitlegvideo van dit projectplan." (met het bestand erbij)
+- "Controleer eerst mijn draaiboek. Geef per shot aan wat de kijker hoort en ziet."
+- "Bewaar de goedgekeurde animatie van de aanvraag voor volgende films in deze huisstijl."
 - "Maak een merkpakket van onze huisstijl." (met handboek, template en logo's)
 - "Maak de definitieve versie met ElevenLabs."
 

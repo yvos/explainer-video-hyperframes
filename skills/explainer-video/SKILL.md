@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make an explainer video with voice-over in the user's own house style, from any source (a document, project plan, interview, presentation or the user's own script). Use when the user asks for an explainer, uitlegvideo or uitlegfilm, wants to set up or change a house style (brand kit, merkpakket) for videos, or wants to change the voice of such a film. Use HyperFrames for planning, shot direction, animation, review and delivery. Adds brand selection, reference comparison and continuous narration, including ElevenLabs voice consistency across slides.
+description: Make an explainer video with voice-over in the user's own house style, from any source (a document, project plan, interview, presentation or the user's own script). Use when the user asks for an explainer, uitlegvideo or uitlegfilm, wants to set up or change a house style (brand kit, merkpakket) for videos, or wants to develop or review its draaiboek, reuse animations or change its voice. Use HyperFrames for planning, shot direction, animation, review and delivery. Adds brand selection, reference comparison and continuous narration, including ElevenLabs voice consistency across slides.
 ---
 
 # Explainer video
@@ -11,12 +11,15 @@ This skill is a thin layer on top of HyperFrames. HyperFrames makes the film: st
 2. **The choice of kit** for each film.
 3. **The voice**: a free draft voice first, a consistent final narration from the chosen provider or recording.
 4. **Reference and review criteria**: the specific actions and changes of focus the viewer needs to follow.
+5. **Reusable animations**: vetted choices for the selected kit, guided by what the viewer needs to see.
 
 Do not rebuild anything HyperFrames already does. Start with the installed `hyperframes` skill. Follow its current work loop, CLI launcher, specialist routing, project history, review, preview and delivery rules. Commands here use its shorthand. These notes add explainer-specific checks inside that workflow. Use HyperFrames for all timing, composition and rendering. Keep the user's privacy, provider and approval choices throughout.
 
 Talk to the user in their language. The narration language is the user's choice; default to the language of the source.
 
 For a no-credit or offline request, skip ElevenLabs entirely, including setup, account checks, auditions and automatic fallback. For planning or testing only, stay local and do not generate paid media. Respect a narrower provider restriction even when a kit already selects that provider.
+
+For a script, storyboard or review request only, work at the requested stage. Keep the rest of the workflow for later. Skip film setup, generation, installs and rendering for a writing-only task.
 
 ## Before the first film
 
@@ -35,19 +38,28 @@ List the folders in `brand-kits/`.
 ## 2. Set up the project
 
 1. `npx hyperframes init <slug> --non-interactive --skip-skills`, with `--resolution` when the user wants another format than 1920x1080.
-2. Copy the kit into the project root: `DESIGN.md` to the root, the kit's `assets/` into the project's `assets/` (same relative paths, so the paths in `DESIGN.md` keep working), and `pronunciation.json` and `voice.json` to the root.
+2. Copy the core kit into the project root (leave the optional `animations/` library in place): `DESIGN.md` to the root, the kit's `assets/` into the project's `assets/` (same relative paths, so the paths in `DESIGN.md` keep working), and `pronunciation.json` and `voice.json` to the root.
 3. Put the source material in `sources/` in the project, so every claim can be traced back.
 
 ## 3. Plan the film with HyperFrames
 
 Follow HyperFrames planning for an explainer (`references/story.md`, `references/types/explainer.md`, `references/spec.md`, `references/storyboard.md`). If given a reference film, follow HyperFrames reference guidance. Inspect corresponding moments locally, including the transitions. Record in the spec which techniques to carry over (e.g. recurring objects, emphasis, pacing) and how to check them. Match by spoken idea when versions differ. The current source governs facts and the chosen kit governs design.
 
+Use the HyperFrames planning files together as the **draaiboek**. Follow its explainer and story guidance before selecting effects. In the viewer's language, state the question they need answered and what they should understand or decide by the end. Follow one concrete example from its starting situation to the result. For a longer film, let each chapter answer a smaller question that leads to the next. Keep proposals, decisions and conditions distinct.
+
 Use these milestones when applicable, with approval after each unless the user has chosen another review cadence.
 
-1. `STORYLINES.md`: three storylines in words, the recommendation first.
+1. `STORYLINES.md`: when HyperFrames calls for alternatives, give three genuinely different stories and put the recommendation first with a reason. Show how each opens, what the viewer follows and how it answers the question.
 2. `SPEC.md`: use the chosen `DESIGN.md`, specify measurable direction and plan the shots within each narration scene. A scene groups the script and audio for editing. A shot gives the viewer one thing to understand. When the question changes, give the next idea the space it needs. Keep a diagram in place while it helps the viewer compare or follow a change.
-3. `STORYBOARD.md` with `boards/storyboard.html`: one still per shot, grouped by narration scene. Use the HyperFrames storyboard format. Map each shot to its spoken phrase in `voiceover`, give each `reads` entry a time window and a visible result, and include `sound`. Describe what stays, changes or leaves in the handoff. Revise the shots named in feedback and check their handoffs.
+3. `STORYBOARD.md` with `boards/storyboard.html`: one still per shot, grouped by narration scene. Follow HyperFrames `references/storyboard-format.md`. Map each shot to its spoken phrase in `voiceover`, give each `reads` entry a time window and a visible result, and include `sound`. Use the frame narrative for the exact on-screen words, action, transition and source locator. Describe what stays, changes or leaves in the handoff. Revise the shots named in feedback and check their handoffs.
 4. `SCRIPT.md`: the locked narration, one section per scene. Map shots back to this text. A slide, shot or scene boundary does not require a separate voice generation.
+
+### Review the draaiboek before animation
+
+- At the existing storyboard review, show the user the shots in order with the narration, screen words, action, sound and estimated time together. Use the HyperFrames board for this, keeping its frame order and deriving the displayed words from the plan. For a text-only request, present the same information in a compact table. Avoid a second editable copy of the script.
+- Read the narration alone for flow, unexplained terms and the answer to the opening question. Then trace the pictures alone. For each change of subject, can the viewer see what happened, why it matters and how it leads to the next shot? Give essential comparisons their own readable moment. Remove redundant labels or split overloaded shots before proposing the board.
+- Apply these checks to supplied scripts too. Keep approved wording and order intact. Flag factual conflicts, missing links and timing problems with a concrete suggestion at the existing review step. Distinguish suggestions from approved changes. Verify that every required action has a shot and every spoken passage is covered once. Mark new narration as draft until approved or authorized for autonomous completion. Before production, reconcile the narration, shot order and timing across the plan, board and script. After recording, update estimated timings to the actual voice cues.
+- Once a shot's purpose is clear, follow `references/animations.md` for selection, rights and reuse. Search the HyperFrames Registry first, then the chosen kit and free external assets, then use custom HyperFrames animation. Paid options require explicit consent. Preserve the approved action even when a template looks attractive.
 
 Rules that matter for explainers made from documents:
 
@@ -68,7 +80,7 @@ Before repeating a layout across the film, build the most demanding multi-shot s
 
 Run `npx hyperframes check --json` and the HyperFrames visual review with `npx hyperframes snapshot --review` (`references/review.md` in that skill). Compare the shots to the approved storyboard, including actions in the prose. Inspect before, during and after each key action. Check the sequence without narration or captions against the intended reads. For a comparison, check the labels, scale and conclusion together at viewing size. Fix missing actions or misleading intermediate states even when the technical checks pass.
 
-Follow the HyperFrames preview and approval steps. When delivery is authorized, render with `npx hyperframes render -o <name>.mp4`. Spot-check the critical moments in the exported film. Record timecodes, mismatches and fixes or unresolved deviations in `REVIEW.md`. Show the user the result and the contact sheet.
+Follow the HyperFrames preview and approval steps. When delivery is authorized, render with `npx hyperframes render -o <name>.mp4`. Spot-check the critical moments in the exported film. Record timecodes, mismatches and fixes or unresolved deviations in `REVIEW.md`. Verify the required credits and report any deviations from the approved draaiboek. Show the user the result and the contact sheet. Retain approved reusable animations locally as described in `references/animations.md`.
 
 ## 6. Changes after the first render
 

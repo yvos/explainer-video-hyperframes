@@ -12,6 +12,7 @@ brand-kits/<slug>/
     fonts/           # woff2/woff/ttf/otf, only with a license that allows embedding
     pattern/         # brand shapes, textures, backgrounds as svg where possible
     icons/
+  animations/            # optional, created on first approved reuse (animations.md)
   pronunciation.json     # pronunciation list for the voice, starts as {}
   voice.json          # voice choice, see voice.md
   sources.md            # what each value came from, and open points
