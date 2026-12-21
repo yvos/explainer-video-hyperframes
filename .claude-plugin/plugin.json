@@ -1,7 +1,7 @@
 {
   "name": "explainer-video-hyperframes",
-  "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills: brand kit onboarding, choosing a kit per film, and the voice (local draft voice, VoiceStudio, own recording or ElevenLabs).",
-  "version": "0.9.0",
+  "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills: brand kit onboarding, choosing a kit per film, and the voice (VoiceStudio by default, also your own voice; optional own recording or ElevenLabs).",
+  "version": "0.9.1",
   "license": "Apache-2.0",
   "keywords": [
     "hyperframes",

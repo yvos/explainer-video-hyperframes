@@ -1,6 +1,6 @@
 # VoiceStudio
 
-[VoiceStudio](https://voicestudio.sh) is a free desktop app that makes speech on the user's own computer: no account, no credits, nothing sent to a cloud service. It speaks Dutch well, and it can use the user's own cloned voice or a voice designed from a description. Offer it as a draft or final voice next to macOS `say`, a recording and ElevenLabs. Never switch to it silently.
+[VoiceStudio](https://voicestudio.sh) is a free desktop app that makes speech on the user's own computer: no account, no credits, nothing sent to a cloud service. It speaks Dutch well, and it can use the user's own cloned voice or a voice designed from a description. It is the default voice of this plugin, for drafts and for the final take. macOS `say` is only a fallback when VoiceStudio is not available; ElevenLabs and a recording are optional.
 
 Two parts:
 
@@ -71,6 +71,16 @@ In `voice.json`, set `draft.engine` or `final.engine` to `voicestudio` with a fi
   Prefer one continuous take, as in `voice.md`; it is local and free, so no cost check is needed. Then import it into HyperFrames as a recording, like any external take.
 - **Pickups:** speak only the changed passage with the same profile and seed, and check both joins.
 - **Do not use the MCP tool `generate_speech` for files.** It returns the audio as base64 in the conversation, which floods the context. Use the terminal command.
+
+## Articulation and delivery
+
+Try these in order; make a short sample after each change and let the user listen.
+
+- **Speed:** 0.9 to 0.95 often makes sounds clearer without sounding slow.
+- **Seed:** another seed gives another variant of the same voice, sometimes with clearer articulation. Choose one and keep it for the whole video.
+- **Instruct:** a short style such as "articulate clearly, calm pace". With a cloned voice it may have little effect: the reference recording usually decides more. Compare the sample length and sound with the plain sample before keeping it.
+- **Another clone of the same speaker:** if the user has several, sample them; one may sound clearer.
+- **A better reference recording:** has the most effect for a clone. 20 to 30 seconds, calm and clearly spoken, no echo, the same microphone and tone as the video. The user records it in the app (Voice cloning).
 
 ## Rules
 

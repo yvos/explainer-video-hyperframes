@@ -9,7 +9,7 @@ This skill is a thin layer on top of HyperFrames. HyperFrames makes the film: st
 
 1. **Brand kits**: one folder per house style, made once in an onboarding.
 2. **Visual direction**: choose a kit and compare illustration and motion for one scene within that brand.
-3. **The voice**: a free draft voice first, a consistent final narration from the chosen provider or recording.
+3. **The voice**: VoiceStudio by default (free and local, also the user's own voice), for drafts and the final narration; ElevenLabs or a recording only when the user asks.
 4. **Reference and review criteria**: the specific actions and changes of focus the viewer needs to follow.
 5. **Reusable animations**: vetted choices for the selected kit, guided by what the viewer needs to see.
 
@@ -55,7 +55,7 @@ Use these milestones when applicable, with approval after each unless the user h
 2. `SPEC.md`: use the chosen `DESIGN.md`, specify measurable direction and plan the shots within each narration scene. A scene groups the script and audio for editing. A shot gives the viewer one thing to understand. When the question changes, give the next idea the space it needs. Keep a diagram in place while it helps the viewer compare or follow a change.
    - **Before the full storyboard**, use [three visual studies](references/visual-style.md) in the draft spec review. Once the story is settled, show three short local HyperFrames previews of **the same scene**, including for a supplied draaiboek. Keep the content and cues fixed. Vary the illustration and the way the action moves. Recommend one, let the user choose or combine them, and apply the decision to the spec. Respect a saved default or explicit direction, planning-only scope and delegated choices. Only persist a choice for the selected kit when asked.
 3. `STORYBOARD.md` with `boards/storyboard.html`: one still per shot, grouped by narration scene. Follow HyperFrames `references/storyboard-format.md`. Map each shot to its spoken phrase in `voiceover`, give each `reads` entry a time window and a visible result, and include `sound`. Use the frame narrative for the exact on-screen words, action, transition and source locator. Describe what stays, changes or leaves in the handoff. Revise the shots named in feedback and check their handoffs.
-4. `SCRIPT.md`: the locked narration, one section per scene. Map shots back to this text. A slide, shot or scene boundary does not require a separate voice generation.
+4. `SCRIPT.md`: the locked narration, one section per scene. Map shots back to this text. A slide, shot or scene boundary does not require a separate voice generation. Write it to be heard and fill `pronunciation.json` before the first take (`references/voice.md`, Writing for the voice).
 
 ### Review the draaiboek before animation
 
@@ -74,7 +74,7 @@ Rules that matter for explainers made from documents:
 
 ## 4. Voice
 
-Follow `references/voice.md`. In short: draft voice first (free, local), the final voice only when the user asks for it. Use HyperFrames `media-use` for audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
+Follow `references/voice.md`. In short: VoiceStudio by default for drafts and the final take; macOS `say` only as a fallback without VoiceStudio; ElevenLabs only when the user asks for it. Use HyperFrames `media-use` for audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
 
 ## 5. Build and render
 

@@ -9,7 +9,7 @@ Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperfram
 - **Stijlproeven.** Vergelijk drie korte HyperFrames-proeven van dezelfde scène. De huisstijl blijft gelijk. Jij kiest hoe de illustraties eruitzien en hoe het beeld beweegt.
 - **Beeldregie.** Je kunt een voorbeeldfilm meegeven. De agent bekijkt hoe die de aandacht stuurt en controleert in de nieuwe film of de acties uit het draaiboek zichtbaar zijn. De agent test de aanpak eerst in de lastigste scène.
 - **Tekst in beeld.** De agent controleert of tekst rondom voldoende ruimte heeft in labels, kaders en grafieken. Hij bekijkt ook de laatste regel, wisselende getallen en bewegende kaders. Als tekst te krap staat, past hij eerst de indeling aan en controleert hij alle plekken waar die terugkomt.
-- **De stem.** Drafts met een gratis stem op je Mac; de definitieve versie met ElevenLabs (optioneel, met je eigen abonnement) of een eigen opname.
+- **De stem.** Standaard met [VoiceStudio](https://voicestudio.sh): gratis, op je eigen computer, ook in je eigen stem, voor drafts en de definitieve versie. Desgewenst ElevenLabs (met je eigen abonnement) of een eigen opname. De Mac-stem (`say`) alleen als VoiceStudio er niet is.
 
 ## Een beeldstijl kiezen
 

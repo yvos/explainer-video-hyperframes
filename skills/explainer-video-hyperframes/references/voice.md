@@ -7,7 +7,7 @@ Use a free draft while shaping the film. Use final speech only when requested. A
 ```json
 {
   "language": "nl",
-  "draft": { "engine": "say", "voice": "Xander (Enhanced)", "rate": 175 },
+  "draft": { "engine": "voicestudio", "voice": "", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" },
   "final": {
     "engine": "elevenlabs",
     "voice_id": "",
@@ -23,7 +23,7 @@ Use a free draft while shaping the film. Use final speech only when requested. A
 }
 ```
 
-`draft.engine`: `say` (macOS), `voicestudio`, `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `voicestudio`, `recording` or `heygen`. A `voicestudio` entry has `voice`, `language`, `seed`, `speed` and `instruct` instead of the ElevenLabs fields (see `voicestudio.md`). Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
+`draft.engine`: `voicestudio` (default), `say` (macOS, fallback), `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `voicestudio`, `recording` or `heygen`. A `voicestudio` entry has `voice`, `language`, `seed`, `speed` and `instruct` instead of the ElevenLabs fields (see `voicestudio.md`). Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
 
 The example is a starting point for a calm factual narrator. Higher stability can reduce variation but may flatten delivery. It cannot lock pitch. Pick a voice whose natural register already fits the intended language and audience. Avoid dramatic punctuation and performance tags unless requested. Keep the approved words intact.
 
@@ -31,17 +31,31 @@ The example is a starting point for a calm factual narrator. Higher stability ca
 
 The voice reads the spoken text, the screen shows the written text. `pronunciation.json` maps written words to a spelling the voice pronounces well, for example `{"Moodle": "Moedl", "SQL": "es-kjoe-el"}`. Apply it only to the text sent to the voice. When the user hears a word wrong, add it to the kit's `pronunciation.json`, not only the project's copy.
 
+## Writing for the voice
+
+Most pronunciation problems are solved in the text, before any setting. Write the script to be heard, then let `pronunciation.json` handle the words that still go wrong.
+
+- **Write numbers, dates and abbreviations out** in the spoken text: "19 april" as "negentien april", "2027" as "twintig zevenentwintig", "5.3" as "vijf punt drie", "142" as "honderdtweeënveertig". Check every number and date in the script, not only the ones that sounded wrong once.
+- **Spell names and terms phonetically** in `pronunciation.json`: "Moodle" as "Moedl", "H5P" as "haa-vijf-pee", "DLO" as "dee-el-oo".
+- **Steer stress with an accent** ("Avétika") and syllables with hyphens ("ac-cep-ta-tie-om-ge-ving"). Split long compounds when the voice swallows them.
+- **Use punctuation for pauses:** a comma gives a short pause, a full stop a longer one. Split a long sentence when the voice rushes or stumbles.
+- **Change the word** when a term stays hard after two tries: choose a synonym the voice speaks well, with the user's approval of the changed script.
+- **Codes and file names** ("01A", "#CleanUp") always need an entry: "nul één A".
+
+After a fix, replace only the affected passage (see Pickups).
+
 ## Draft voices
 
-- **macOS `say`:** `say -v "<voice>" -r <rate> -o assets/vo/NN.aiff -f spoken-NN.txt`, then `ffmpeg -i assets/vo/NN.aiff assets/vo/NN.wav`. Check `say -v '?'` for the voice. Enhanced and Premium voices sound much better; the user downloads them in System Settings › Accessibility › Spoken Content › System Voice › Manage Voices. For Dutch: Xander or Claire.
-- **VoiceStudio:** local and free, with good Dutch voices, including the user's own (cloned) or a designed voice. Only when installed or the user wants it; follow `voicestudio.md`.
+- **VoiceStudio (default):** local and free, with good Dutch voices, including the user's own (cloned) or a designed voice; follow `voicestudio.md`. The draft take can become the final take.
+- **macOS `say` (fallback without VoiceStudio):** `say -v "<voice>" -r <rate> -o assets/vo/NN.aiff -f spoken-NN.txt`, then `ffmpeg -i assets/vo/NN.aiff assets/vo/NN.wav`. Check `say -v '?'` for the voice. Enhanced and Premium voices sound much better; the user downloads them in System Settings › Accessibility › Spoken Content › System Voice › Manage Voices. For Dutch: Xander or Claire.
 - **Kokoro:** `npx hyperframes tts`, local and free, for the languages it supports. It has no Dutch.
 - **Not on a Mac and no supported language:** ask for a recording (see below), or go straight to the final voice.
 
 ## Final voices
 
-- **ElevenLabs:** use the continuity procedure below. If neither MCP nor an environment key is available, follow step 6 of `setup.md`.
-- **VoiceStudio:** local and free, so it can also be the final voice. Use the same continuous-take and pickup rules as below, but no cost check or paid-call approval is needed. Generate with the `voicestudio` terminal command as in `voicestudio.md`. Check the speech model's licence before commercial use: the default model is non-commercial only.
+- **VoiceStudio (default):** see below.
+- **ElevenLabs (optional, paid):** use the continuity procedure below. If neither MCP nor an environment key is available, follow step 6 of `setup.md`.
+- **VoiceStudio:** local and free, so the draft take is normally also the final voice. Use the same continuous-take and pickup rules as below, but no cost check or paid-call approval is needed. Generate with the `voicestudio` terminal command as in `voicestudio.md`. Check the speech model's licence before commercial use: the default model is non-commercial only.
 - **Own recording:** the user records the scenes (or exports them from Clipchamp, Word read-aloud, a phone) as one file per scene or one file for the film. Put them in `assets/vo/`.
 - **HeyGen:** only when the user chooses it; follow the `media-use` skill for the sign-in.
 

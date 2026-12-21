@@ -12,8 +12,8 @@ Use this file in two situations:
 Find out what is missing (steps 1 and 2) before asking anything. Then ask, in one message:
 
 1. "To make videos I need to install: <list of what is missing, in plain words>. OK?" (skip when nothing is missing)
-2. "Do you want to use ElevenLabs for a natural, paid voice? You can also add it later." (yes / no / later)
-   And, unless VoiceStudio is already installed: "Do you want VoiceStudio, a free app that makes good voices on your own computer (also in your own voice)? You can also add it later." (yes / no / later)
+2. Unless VoiceStudio is already installed: "For the voice I use VoiceStudio, a free app that makes good voices on your own computer (also in your own voice). Shall I install it?" (yes / no / later)
+   Only mention ElevenLabs when the user asks for a paid voice: "You can add ElevenLabs later if you want a paid voice."
 3. "In which language will your videos usually be spoken?" (default: the language the user writes in)
 
 Work through the rest without further questions, except where a step below says the user has to do something themselves.
@@ -50,14 +50,16 @@ HyperFrames needs Git LFS (step 1) before it can be installed.
 
 Run `npx hyperframes telemetry disable` and check with `npx hyperframes telemetry status`. Tell the user in one line that HyperFrames will not send usage reports. Only turn it on when the user explicitly asks.
 
-## 4. Draft voice
+## 4. VoiceStudio (default voice)
+
+VoiceStudio is the default voice, for drafts and for the final take. Follow `voicestudio.md`: check, install if the user said yes, and add its MCP server for the agent you are running in (Claude Code, Codex, T3 Code or another). If VoiceStudio is already installed and running, skip step 5 entirely.
+
+## 5. Fallback draft voice (only without VoiceStudio)
+
+Only when VoiceStudio is not installed and the user does not want it, or cannot install it now:
 
 - **macOS:** check `say -v '?'` for an Enhanced or Premium voice in the chosen language. If there is none, the user has to download one; you cannot. Open the settings for them with `open "x-apple.systempreferences:com.apple.Accessibility-Settings.extension"` and tell them the path: Spoken Content › System Voice › Manage Voices › <language> › a voice marked Enhanced or Premium (for Dutch: Xander or Claire). Check again when they say it is done. Until then the basic voice works for a first draft.
 - **Windows or Linux:** there is no free built-in voice that sounds good enough. Tell the user the options: ElevenLabs, or recording the text themselves.
-
-## 5. VoiceStudio (only when installed or the user said yes)
-
-Follow `voicestudio.md`: check, install if the user said yes, and add its MCP server for the agent you are running in (Claude Code, Codex, T3 Code or another). If VoiceStudio is already installed, only add the MCP server when it is missing.
 
 ## 6. ElevenLabs (only when the user said yes)
 
