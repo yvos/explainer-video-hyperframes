@@ -23,13 +23,22 @@ De agent zoekt eerst in de [HyperFrames-catalogus](https://hyperframes.heygen.co
 
 Per animatie controleert de agent de licentie, de vereiste naamsvermelding en de aansluiting op de huisstijl en de stem. De bronnen staan per film in `sources/animations.md`. Animaties die je voor hergebruik goedkeurt, blijven lokaal in de map `animations/` van dat merkpakket als de licentie dat toestaat. Bestaande merkpakketten werken zonder aanpassingen.
 
+## Nieuwe naam
+
+Deze plugin heette eerst `explainer-video` en heet nu `explainer-video-hyperframes`, naast [explainer-video-remotion](https://github.com/yvos/explainer-video-remotion).
+
+- **Claude Code:** je hoeft niets opnieuw te installeren. Bij de volgende update van de plugin zet Claude Code je installatie zelf om. Je krijgt daar één keer een melding van. Wil je meteen bijwerken: `claude plugin marketplace update explainer-video`. De skill heet nu `/explainer-video-hyperframes:explainer-video-hyperframes`.
+- **Codex:** installeer de plugin opnieuw onder de nieuwe naam: `codex plugin marketplace upgrade explainer-video`, `codex plugin remove explainer-video@explainer-video` en `codex plugin add explainer-video-hyperframes@explainer-video`.
+
+Je merkpakketten in `~/ExplainerVideo/brand-kits/` blijven gewoon werken.
+
 ## Installeren
 
 Je hebt Claude Code of Codex nodig. De rest doet de AI: je hoeft geen terminal te gebruiken.
 
 Plak deze zin in Claude Code of Codex:
 
-> Installeer de plugin van https://github.com/yvos/explainer-video volgens INSTALL.md.
+> Installeer de plugin van https://github.com/yvos/explainer-video-hyperframes volgens INSTALL.md.
 
 De AI kijkt wat er op je computer ontbreekt en stelt je een paar vragen:
 

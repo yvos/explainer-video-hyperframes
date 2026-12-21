@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "explainer-video",
+      "name": "explainer-video-hyperframes",
       "source": "./",
       "description": "Explainer videos in your own house style, on top of HyperFrames.",
       "category": "productivity",
@@ -15,5 +15,8 @@
   "description": "Explainer videos in your own house style, on top of HyperFrames.",
   "allowCrossMarketplaceDependenciesOn": [
     "hyperframes"
-  ]
+  ],
+  "renames": {
+    "explainer-video": "explainer-video-hyperframes"
+  }
 }

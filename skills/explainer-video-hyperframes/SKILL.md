@@ -1,5 +1,5 @@
 ---
-name: explainer-video
+name: explainer-video-hyperframes
 description: Make an explainer video with voice-over in the user's own house style, from any source (a document, project plan, interview, presentation or the user's own script). Use when the user asks for an explainer, uitlegvideo or uitlegfilm, wants to set up or change a house style (brand kit, merkpakket) for videos, or wants to develop or review its draaiboek, compare visual styles for the same scene, reuse animations or change its voice. Use HyperFrames for planning, shot direction, animation, review and delivery. Adds brand selection, reference comparison and continuous narration, including ElevenLabs voice consistency across slides.
 ---
 

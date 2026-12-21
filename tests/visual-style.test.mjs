@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../skills/explainer-video/scripts/visual-style.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/explainer-video-hyperframes/scripts/visual-style.mjs', import.meta.url));
 const style = {
   name: 'Paper and ink',
   illustration: 'Layered cutouts with hand-drawn details',

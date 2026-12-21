@@ -33,18 +33,18 @@ HyperFrames needs Git LFS (step 1) before it can be installed.
 - **Claude Code:**
   ```bash
   claude plugin marketplace add heygen-com/hyperframes
-  claude plugin marketplace add yvos/explainer-video
-  claude plugin install explainer-video@explainer-video
+  claude plugin marketplace add yvos/explainer-video-hyperframes
+  claude plugin install explainer-video-hyperframes@explainer-video
   ```
   HyperFrames is installed automatically as a dependency. Check with `claude plugin list`.
 - **Codex:**
   ```bash
   codex plugin marketplace add heygen-com/hyperframes
   codex plugin add hyperframes@hyperframes
-  codex plugin marketplace add yvos/explainer-video
-  codex plugin add explainer-video@explainer-video
+  codex plugin marketplace add yvos/explainer-video-hyperframes
+  codex plugin add explainer-video-hyperframes@explainer-video
   ```
-- **Other agents:** `npx skills add heygen-com/hyperframes` and `npx skills add yvos/explainer-video`.
+- **Other agents:** `npx skills add heygen-com/hyperframes` and `npx skills add yvos/explainer-video-hyperframes`.
 
 ## 3. No usage reports
 

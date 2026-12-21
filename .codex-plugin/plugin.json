@@ -1,7 +1,7 @@
 {
-  "name": "explainer-video",
+  "name": "explainer-video-hyperframes",
   "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "Apache-2.0",
   "keywords": [
     "hyperframes",
@@ -17,7 +17,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Explainer Video",
+    "displayName": "Explainer Video HyperFrames",
     "shortDescription": "Explainer videos in your own house style",
     "category": "Creativity",
     "capabilities": [
@@ -32,6 +32,6 @@
   "author": {
     "name": "Yuri Vos"
   },
-  "homepage": "https://github.com/yvos/explainer-video",
-  "repository": "https://github.com/yvos/explainer-video"
+  "homepage": "https://github.com/yvos/explainer-video-hyperframes",
+  "repository": "https://github.com/yvos/explainer-video-hyperframes"
 }

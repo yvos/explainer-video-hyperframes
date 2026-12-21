@@ -1,11 +1,19 @@
 {
   "name": "explainer-video",
-  "interface": { "displayName": "Explainer Video" },
+  "interface": {
+    "displayName": "Explainer Video"
+  },
   "plugins": [
     {
-      "name": "explainer-video",
-      "source": { "source": "local", "path": "./" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "name": "explainer-video-hyperframes",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Creativity"
     }
   ]
