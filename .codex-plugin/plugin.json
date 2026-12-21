@@ -1,7 +1,7 @@
 {
   "name": "explainer-video",
   "description": "Explainer videos with voice-over in your own house style, on top of the HyperFrames skills.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "license": "Apache-2.0",
   "keywords": [
     "hyperframes",
@@ -12,6 +12,7 @@
     "animation",
     "visual-style",
     "voice-over",
+    "voicestudio",
     "elevenlabs"
   ],
   "skills": "./skills/",

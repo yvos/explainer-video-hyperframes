@@ -35,15 +35,21 @@ De AI kijkt wat er op je computer ontbreekt en stelt je een paar vragen:
 
 - of hij de ontbrekende onderdelen mag installeren (onder andere HyperFrames en FFmpeg);
 - of je ElevenLabs wilt gebruiken voor een natuurlijke, betaalde stem (kan ook later);
+- of je [VoiceStudio](https://voicestudio.sh) wilt gebruiken: een gratis app die stemmen op je eigen computer maakt, ook met je eigen stem (kan ook later);
 - in welke taal je video's meestal zijn.
 
 Een paar dingen doe je zelf, de AI legt uit hoe:
 
 - **Een mooie gratis stem downloaden op je Mac.** De AI opent de juiste instelling voor je.
 - **Een ElevenLabs-sleutel maken**, als je ElevenLabs wilt. De AI opent de pagina en een leeg tekstbestand waarin je de sleutel plakt. Zo komt de sleutel nooit in de chat.
+- **VoiceStudio de eerste keer openen**, als je VoiceStudio wilt. Op een Mac met Homebrew installeert de AI het voor je. Anders download je het zelf via [de downloadpagina](https://github.com/debpalash/VoiceStudio/releases/latest). Daarna open je de app één keer en download je het spraakmodel. De AI zet de MCP-server van VoiceStudio klaar voor Claude Code, Codex of T3 Code.
 - **Het wachtwoord van je Mac**, als de AI Homebrew moet installeren.
 
 Gebruiksmeldingen aan HyperFrames zet de AI uit. Start daarna een nieuwe sessie.
+
+## VoiceStudio (optioneel)
+
+Met [VoiceStudio](https://voicestudio.sh) maak je de stem gratis op je eigen computer. Je kunt er ook je eigen stem mee klonen, of een stem laten ontwerpen op basis van een beschrijving. Het kan als conceptstem én als definitieve stem. Wil je het later toevoegen, vraag dan: "Zet VoiceStudio aan voor mijn uitlegvideo's." Let op: het standaardspraakmodel mag je alleen niet-commercieel gebruiken. Kloon alleen je eigen stem of een stem waarvoor je toestemming hebt.
 
 ## ElevenLabs (optioneel)
 

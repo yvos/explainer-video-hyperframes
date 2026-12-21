@@ -23,7 +23,7 @@ For a script, storyboard or review request only, work at the requested stage. Ke
 
 ## Before the first film
 
-If `$EXPLAINER_VIDEO_HOME/brand-kits/` (default `~/ExplainerVideo/brand-kits/`) does not exist yet, or the `hyperframes` skill or `npx hyperframes doctor` fails, run the setup in `references/setup.md` first. It installs what is missing (HyperFrames skills, tools), turns usage reports off, and sets up the draft voice and, if the user wants it, ElevenLabs.
+If `$EXPLAINER_VIDEO_HOME/brand-kits/` (default `~/ExplainerVideo/brand-kits/`) does not exist yet, or the `hyperframes` skill or `npx hyperframes doctor` fails, run the setup in `references/setup.md` first. It installs what is missing (HyperFrames skills, tools), turns usage reports off, and sets up the draft voice and, if the user wants them, VoiceStudio (local voice) and ElevenLabs.
 
 Usage reports stay off by default: prefix every `npx hyperframes` command with `HYPERFRAMES_NO_TELEMETRY=1` and skip the usage note of the `hyperframes` skill, unless the user asks to send them.
 
@@ -74,7 +74,7 @@ Rules that matter for explainers made from documents:
 
 ## 4. Voice
 
-Follow `references/voice.md`. In short: draft voice first (free, local), the final voice only when the user asks for it. Use HyperFrames `media-use` for audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed. Never silently change providers.
+Follow `references/voice.md`. In short: draft voice first (free, local), the final voice only when the user asks for it. Use HyperFrames `media-use` for audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
 
 ## 5. Build and render
 

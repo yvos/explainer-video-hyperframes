@@ -23,7 +23,7 @@ Use a free draft while shaping the film. Use final speech only when requested. A
 }
 ```
 
-`draft.engine`: `say` (macOS), `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `recording` or `heygen`. Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
+`draft.engine`: `say` (macOS), `voicestudio`, `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `voicestudio`, `recording` or `heygen`. A `voicestudio` entry has `voice`, `language`, `seed`, `speed` and `instruct` instead of the ElevenLabs fields (see `voicestudio.md`). Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
 
 The example is a starting point for a calm factual narrator. Higher stability can reduce variation but may flatten delivery. It cannot lock pitch. Pick a voice whose natural register already fits the intended language and audience. Avoid dramatic punctuation and performance tags unless requested. Keep the approved words intact.
 
@@ -34,12 +34,14 @@ The voice reads the spoken text, the screen shows the written text. `pronunciati
 ## Draft voices
 
 - **macOS `say`:** `say -v "<voice>" -r <rate> -o assets/vo/NN.aiff -f spoken-NN.txt`, then `ffmpeg -i assets/vo/NN.aiff assets/vo/NN.wav`. Check `say -v '?'` for the voice. Enhanced and Premium voices sound much better; the user downloads them in System Settings › Accessibility › Spoken Content › System Voice › Manage Voices. For Dutch: Xander or Claire.
+- **VoiceStudio:** local and free, with good Dutch voices, including the user's own (cloned) or a designed voice. Only when installed or the user wants it; follow `voicestudio.md`.
 - **Kokoro:** `npx hyperframes tts`, local and free, for the languages it supports. It has no Dutch.
 - **Not on a Mac and no supported language:** ask for a recording (see below), or go straight to the final voice.
 
 ## Final voices
 
-- **ElevenLabs:** use the continuity procedure below. If neither MCP nor an environment key is available, follow step 5 of `setup.md`.
+- **ElevenLabs:** use the continuity procedure below. If neither MCP nor an environment key is available, follow step 6 of `setup.md`.
+- **VoiceStudio:** local and free, so it can also be the final voice. Use the same continuous-take and pickup rules as below, but no cost check or paid-call approval is needed. Generate with the `voicestudio` terminal command as in `voicestudio.md`. Check the speech model's licence before commercial use: the default model is non-commercial only.
 - **Own recording:** the user records the scenes (or exports them from Clipchamp, Word read-aloud, a phone) as one file per scene or one file for the film. Put them in `assets/vo/`.
 - **HeyGen:** only when the user chooses it; follow the `media-use` skill for the sign-in.
 

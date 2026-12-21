@@ -13,6 +13,7 @@ Find out what is missing (steps 1 and 2) before asking anything. Then ask, in on
 
 1. "To make videos I need to install: <list of what is missing, in plain words>. OK?" (skip when nothing is missing)
 2. "Do you want to use ElevenLabs for a natural, paid voice? You can also add it later." (yes / no / later)
+   And, unless VoiceStudio is already installed: "Do you want VoiceStudio, a free app that makes good voices on your own computer (also in your own voice)? You can also add it later." (yes / no / later)
 3. "In which language will your videos usually be spoken?" (default: the language the user writes in)
 
 Work through the rest without further questions, except where a step below says the user has to do something themselves.
@@ -54,7 +55,11 @@ Run `npx hyperframes telemetry disable` and check with `npx hyperframes telemetr
 - **macOS:** check `say -v '?'` for an Enhanced or Premium voice in the chosen language. If there is none, the user has to download one; you cannot. Open the settings for them with `open "x-apple.systempreferences:com.apple.Accessibility-Settings.extension"` and tell them the path: Spoken Content › System Voice › Manage Voices › <language> › a voice marked Enhanced or Premium (for Dutch: Xander or Claire). Check again when they say it is done. Until then the basic voice works for a first draft.
 - **Windows or Linux:** there is no free built-in voice that sounds good enough. Tell the user the options: ElevenLabs, or recording the text themselves.
 
-## 5. ElevenLabs (only when the user said yes)
+## 5. VoiceStudio (only when installed or the user said yes)
+
+Follow `voicestudio.md`: check, install if the user said yes, and add its MCP server for the agent you are running in (Claude Code, Codex, T3 Code or another). If VoiceStudio is already installed, only add the MCP server when it is missing.
+
+## 6. ElevenLabs (only when the user said yes)
 
 1. **Account and key.** Open `https://elevenlabs.io/app/settings/api-keys` for the user (`open <url>` on macOS). Tell them: sign in or make a free account, click "Create API key", give it a name, allow Text to Speech, Voices (read) and User (read), and copy the key.
 2. **Hand over the key without the chat.** The key must never appear in the conversation. Use the first that applies:
@@ -66,10 +71,10 @@ Run `npx hyperframes telemetry disable` and check with `npx hyperframes telemetr
    - Then `rm ~/.explainer-video-key`.
 4. Tell the user that the ElevenLabs tools work from the next session, and that choosing a voice comes later (`voice.md`). On the free plan the audio is for non-commercial use with attribution to ElevenLabs.
 
-## 6. Brand-kit folder
+## 7. Brand-kit folder
 
 Create `$EXPLAINER_VIDEO_HOME/brand-kits/` (default `~/ExplainerVideo/brand-kits/`).
 
-## 7. Finish
+## 8. Finish
 
 Summarise in a few lines what was installed, what the user did themselves and what is still open. Then say: "Start a new session (or restart the app) and ask, for example: 'Make an explainer video of this document.' The first time, I'll make your house style with you."
