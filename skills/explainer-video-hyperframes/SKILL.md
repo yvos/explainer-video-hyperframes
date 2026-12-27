@@ -39,8 +39,10 @@ For a new production, use [visual style](references/visual-style.md) to check th
 
 ## 2. Set up the project
 
+First ask what is still open, following [questions](references/questions.md).
+
 1. `npx hyperframes init <slug> --non-interactive --skip-skills`, with `--resolution` when the user wants another format than 1920x1080.
-2. Copy the core kit into the project root (leave the optional `animations/` library in place): `DESIGN.md` to the root, the kit's `assets/` into the project's `assets/` (same relative paths, so the paths in `DESIGN.md` keep working), and `pronunciation.json` and `voice.json` to the root.
+2. Copy the core kit into the project root (leave the optional `animations/` library in place): `DESIGN.md` to the root, the kit's `assets/` into the project's `assets/` (same relative paths, so the paths in `DESIGN.md` keep working), and `pronunciation.json`, `voice.json` and, if present, `film.json` to the root.
 3. Put the source material in `sources/` in the project, so every claim can be traced back.
 
 ## 3. Plan the film with HyperFrames
@@ -70,11 +72,11 @@ Rules that matter for explainers made from documents:
 - Every claim on screen and in the voice-over traces to `sources/`. What the source does not say stays out, or is marked as an example.
 - When the user brings their own script or storyboard, follow it and skip the alternative stories. Keep the visual comparison for a new production unless a style is already fixed. Preserve the requested actions when breaking it into shots. For example, if the board says a file changes destination, show the file taking the new route and arriving. A destination label alone loses the explanation.
 - Discuss the plan in the conversation and respect the storyboard approval step before animating the film. Keep any earlier style studies separate from the film.
-- Confirm any open caption choice once during planning (default off), including when starting from a supplied script.
+- Captions are switchable by default: a subtitle track plus `.srt` and `.vtt`, not burned in ([captions](references/captions.md)). Mention this once during planning, including when starting from a supplied script.
 
 ## 4. Voice
 
-Follow `references/voice.md`. In short: VoiceStudio by default for drafts and the final take; macOS `say` only as a fallback without VoiceStudio; ElevenLabs only when the user asks for it. Use HyperFrames `media-use` for audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
+Follow `references/voice.md`. In short: VoiceStudio by default for drafts and the final take; macOS `say` only as a fallback without VoiceStudio; ElevenLabs only when the user asks for it. Make local takes with `scripts/voiceover.mjs`, which applies the pronunciation list and only speaks changed passages again. Use HyperFrames `media-use` for all further audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
 
 ## 5. Build and render
 
@@ -86,7 +88,7 @@ Repeat the [text fit check](references/text-fit.md) at the actual reading times 
 
 Run `npx hyperframes check --json` and the HyperFrames visual review with `npx hyperframes snapshot --review` (`references/review.md` in that skill). Compare the shots to the approved storyboard, including actions in the prose. Inspect before, during and after each key action. Check the sequence without narration or captions against the intended reads. For a comparison, check the labels, scale and conclusion together at viewing size. Fix missing actions or misleading intermediate states even when the technical checks pass.
 
-Follow the HyperFrames preview and approval steps. When delivery is authorized, render with `npx hyperframes render -o <name>.mp4`. Spot-check the critical moments in the exported film. Record timecodes, mismatches and fixes or unresolved deviations in `REVIEW.md`. Verify the required credits and report any deviations from the approved draaiboek. Show the user the result and the contact sheet. Retain approved reusable animations locally as described in `references/animations.md`.
+Follow the HyperFrames preview and approval steps. When delivery is authorized, render with `npx hyperframes render -o <name>.mp4`. Then add the switchable captions as in [captions](references/captions.md), unless another caption choice applies. Spot-check the critical moments in the exported film. Record timecodes, mismatches and fixes or unresolved deviations in `REVIEW.md`. Verify the required credits and report any deviations from the approved draaiboek. Show the user the result and the contact sheet. Retain approved reusable animations locally as described in `references/animations.md`.
 
 ## 6. Changes after the first render
 

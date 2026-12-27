@@ -4,7 +4,7 @@
 
 Two parts:
 
-- **The `voicestudio` terminal command** makes the audio files. Use it for every take.
+- **The `voicestudio` terminal command** makes the audio files. `scripts/voiceover.mjs` runs it for every take.
 - **VoiceStudio's own MCP server** (optional) lets the agent manage voices: list them, design one from a description, check that the app works.
 
 ## 1. Check
@@ -58,18 +58,13 @@ In `voice.json`, set `draft.engine` or `final.engine` to `voicestudio` with a fi
 "final": { "engine": "voicestudio", "voice": "Yuri", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" }
 ```
 
-- **Choose a voice:** `voicestudio --json voices list` (or the MCP tool `list_voices`). For samples, speak one sentence from the script with 2 or 3 voices into `assets/vo/samples/` and let the user listen and choose:
+- **Choose a voice:** `voicestudio --json voices list` (or the MCP tool `list_voices`). For samples, speak one sentence from the script with 2 or 3 voices and let the user listen and choose:
   ```bash
-  voicestudio --json speak --voice "<name or id>" --language nl --seed 7 -o assets/vo/samples/<name>.wav --overwrite "<sentence>"
+  node <this-skill>/scripts/voiceover.mjs samples --voices "<name>,<name>" --text "<sentence>"
   ```
-  `voicestudio voices compare` does the same for several voices at once.
 - **No suitable voice yet:** the user can record or import their own voice in the app (Voice cloning), or you can design one from a description with the MCP tools `describe_voice` and `design_voice` (for example "calm Dutch woman, around 40, clear and friendly"). Then make samples again.
-- **Take:** write the spoken text (after `pronunciation.json`) to a file and speak it with the frozen profile, into a fresh subfolder of `assets/vo/`:
-  ```bash
-  voicestudio --json speak --voice "<voice>" --language nl --seed <seed> [--speed <speed>] [--instruct "<style>"] --text-file spoken-01.txt -o assets/vo/take-01/master.wav
-  ```
-  Prefer one continuous take, as in `voice.md`; it is local and free, so no cost check is needed. Then import it into HyperFrames as a recording, like any external take.
-- **Pickups:** speak only the changed passage with the same profile and seed, and check both joins.
+- **Take:** `node <this-skill>/scripts/voiceover.mjs plan`, then `make` ([voice.md](voice.md)). It uses the frozen profile from `voice.json` through the `voicestudio` command. Prefer one continuous take; it is local and free, so no cost check is needed.
+- **Pickups:** change the text or `pronunciation.json` and run `make` again. Only the changed passage is spoken, with the same profile and seed. Check both joins.
 - **Do not use the MCP tool `generate_speech` for files.** It returns the audio as base64 in the conversation, which floods the context. Use the terminal command.
 
 ## Articulation and delivery
