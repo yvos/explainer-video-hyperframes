@@ -9,7 +9,9 @@ Het maken van de film doet [HyperFrames](https://github.com/heygen-com/hyperfram
 - **Stijlproeven.** Vergelijk drie korte HyperFrames-proeven van dezelfde scène. De huisstijl blijft gelijk. Jij kiest hoe de illustraties eruitzien en hoe het beeld beweegt.
 - **Beeldregie.** Je kunt een voorbeeldfilm meegeven. De agent bekijkt hoe die de aandacht stuurt en controleert in de nieuwe film of de acties uit het draaiboek zichtbaar zijn. De agent test de aanpak eerst in de lastigste scène.
 - **Tekst in beeld.** De agent controleert of tekst rondom voldoende ruimte heeft in labels, kaders en grafieken. Hij bekijkt ook de laatste regel, wisselende getallen en bewegende kaders. Als tekst te krap staat, past hij eerst de indeling aan en controleert hij alle plekken waar die terugkomt.
-- **De stem.** Standaard met [VoiceStudio](https://voicestudio.sh): gratis, op je eigen computer, ook in je eigen stem, voor drafts en de definitieve versie. Desgewenst ElevenLabs (met je eigen abonnement) of een eigen opname. De Mac-stem (`say`) alleen als VoiceStudio er niet is.
+- **De stem.** Standaard met [VoiceStudio](https://voicestudio.sh): gratis, op je eigen computer, ook in je eigen stem, voor drafts en de definitieve versie. Desgewenst ElevenLabs (met je eigen abonnement) of een eigen opname. De Mac-stem (`say`) alleen als VoiceStudio er niet is. Klinkt een woord verkeerd of verandert de tekst, dan wordt alleen die passage opnieuw ingesproken.
+- **Ondertiteling.** Standaard kan de kijker de ondertiteling aan- en uitzetten. Je krijgt ook losse `.srt`- en `.vtt`-bestanden, bijvoorbeeld voor Stream, Moodle of YouTube. Ingebrande ondertiteling kan ook.
+- **Vaste keuzes.** Per huisstijl bewaar je de aanspreekvorm (je of u), geluid, ondertiteling en een vaste intro, outro of bronvermelding. De agent vraagt alleen wat nog open is, zoals het doel en het publiek.
 
 ## Een beeldstijl kiezen
 
@@ -43,7 +45,6 @@ Plak deze zin in Claude Code of Codex:
 De AI kijkt wat er op je computer ontbreekt en stelt je een paar vragen:
 
 - of hij de ontbrekende onderdelen mag installeren (onder andere HyperFrames en FFmpeg);
-- of je ElevenLabs wilt gebruiken voor een natuurlijke, betaalde stem (kan ook later);
 - of je [VoiceStudio](https://voicestudio.sh) wilt gebruiken: een gratis app die stemmen op je eigen computer maakt, ook met je eigen stem (kan ook later);
 - in welke taal je video's meestal zijn.
 
@@ -56,7 +57,7 @@ Een paar dingen doe je zelf, de AI legt uit hoe:
 
 Gebruiksmeldingen aan HyperFrames zet de AI uit. Start daarna een nieuwe sessie.
 
-## VoiceStudio (optioneel)
+## VoiceStudio (standaardstem)
 
 Met [VoiceStudio](https://voicestudio.sh) maak je de stem gratis op je eigen computer. Je kunt er ook je eigen stem mee klonen, of een stem laten ontwerpen op basis van een beschrijving. Het kan als conceptstem én als definitieve stem. Wil je het later toevoegen, vraag dan: "Zet VoiceStudio aan voor mijn uitlegvideo's." Let op: het standaardspraakmodel mag je alleen niet-commercieel gebruiken. Kloon alleen je eigen stem of een stem waarvoor je toestemming hebt.
 

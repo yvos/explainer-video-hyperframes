@@ -16,6 +16,7 @@ brand-kits/<slug>/
   animations/            # optional, created on first approved reuse (animations.md)
   pronunciation.json     # pronunciation list for the voice, starts as {}
   voice.json          # voice choice, see voice.md
+  film.json             # optional, fixed choices per film: tone, sound, captions, intro and outro
   sources.md            # what each value came from, and open points
 ```
 
@@ -47,6 +48,21 @@ Follow the brand-spec format in the `hyperframes` skill (`references/look.md`): 
 
 This card approves the brand. The separate [visual studies](visual-style.md) belong to a film with a chosen story. Make one style card: a short HyperFrames composition or snapshot showing a title card, a section card, a content frame with an icon and a chart, and the closing card, in the kit's colours, type and logo. Show it with the contradictions and open points. Save the kit only after the user approves; change it as often as they ask.
 
-## 4. Afterwards
+## 4. Fixed choices for every film
+
+Ask once, together with the style card, what should be the same in every film with this kit, and save only what the user answers in `film.json`:
+
+```json
+{
+  "tone": { "address": "je", "register": "friendly", "notes": "" },
+  "sound": { "sfx": "subtle", "music": "none" },
+  "captions": "switchable",
+  "fixed_parts": { "intro": "", "outro": "", "credits": "" }
+}
+```
+
+`address` is how the viewer is addressed (Dutch: `je` or `u`), `register` is `friendly`, `formal` or `light`, `sfx` is `none`, `subtle` or `clear`, `music` is `none` or a mood, `captions` is `switchable`, `burned-in` or `off`. `fixed_parts` describes what always opens or closes the film, with asset paths relative to the kit, and the credits that must always appear. Leave unknown fields out. Kits without this file keep working with the defaults in [questions.md](questions.md).
+
+## 5. Afterwards
 
 Write `sources.md`, set `pronunciation.json` to `{}` and write `voice.json` with the defaults from `voice.md`. Tell the user where the kit is and that they can change it by asking.
