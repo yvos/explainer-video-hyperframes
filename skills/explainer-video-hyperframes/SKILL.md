@@ -76,7 +76,7 @@ Rules that matter for explainers made from documents:
 
 ## 4. Voice
 
-Follow `references/voice.md`. In short: VoiceStudio by default for drafts and the final take; macOS `say` only as a fallback without VoiceStudio; ElevenLabs only when the user asks for it. Make local takes with `scripts/voiceover.mjs`, which applies the pronunciation list and only speaks changed passages again. Use HyperFrames `media-use` for all further audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`. Never silently change providers.
+Follow `references/voice.md`. In short: VoiceStudio by default for drafts and the final take; macOS `say` only as a fallback without VoiceStudio; ElevenLabs only when the user asks for it. Make local takes with `scripts/voiceover.mjs`, which applies the pronunciation list and only speaks changed passages again. Use HyperFrames `media-use` for all further audio. Supply any external take (including ElevenLabs) as a recording through its documented audio input. Keep the same narrator across shots. Follow the selected provider's setup only when needed; for VoiceStudio see `references/voicestudio.md`, also for a fast draft model with the full model for the final take. Never silently change providers.
 
 ## 5. Build and render
 
