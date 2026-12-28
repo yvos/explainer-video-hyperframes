@@ -33,13 +33,13 @@ The terminal command is `voicestudio` on the PATH when the user turned it on in 
 
 ## 3. Add VoiceStudio's MCP server
 
-Get the exact address from the app, because the port can differ per computer:
+Always get the address from the app. The port differs per computer, and VoiceStudio can also run on another computer:
 
 ```bash
 voicestudio --json integrations mcp config --client generic
 ```
 
-It returns `mcpServers.voicestudio.url` (usually `http://127.0.0.1:3900/mcp/`) and a header `X-OmniVoice-Client-Id`. Add it for the agent you are running in, with that agent's own client id. Check first whether a `voicestudio` server already exists; do not add it twice.
+It returns `mcpServers.voicestudio.url` (usually `http://127.0.0.1:3900/mcp/`) and a header `X-OmniVoice-Client-Id`. Add it for the agent you are running in, with that agent's own client id. Check first whether a `voicestudio` server already exists. If it has the same address, leave it. If the address differs, replace it (see below); do not add a second one.
 
 | Agent | How |
 |---|---|
@@ -49,6 +49,14 @@ It returns `mcpServers.voicestudio.url` (usually `http://127.0.0.1:3900/mcp/`) a
 | Cursor and others | `voicestudio integrations mcp config --client cursor` (or `generic`) prints the configuration to paste |
 
 The server only works while VoiceStudio runs, and its tools appear from the next session.
+
+**The MCP server does not connect** (for example `ECONNREFUSED`), while `voicestudio --json status` says `"running": true`: the saved address is out of date, usually because the port changed or VoiceStudio moved to another computer.
+
+1. Get the current address with the command above and compare it with the saved one.
+2. Replace the saved address, after a yes from the user. Claude Code: `claude mcp remove -s user voicestudio`, then the `add` command from the table. Codex: change `url` in the `[mcp_servers.voicestudio]` block. T3 Code: `t3_mcp_server_update` with the same name; if this session may not change settings, give the user the address to enter in T3 Code's MCP settings.
+3. Start a new session and call the MCP tool `check_health`.
+
+The voice-over does not wait for this: `scripts/voiceover.mjs` uses the terminal command and finds the address itself.
 
 ## 4. Use
 
@@ -63,17 +71,18 @@ In `voice.json`, set `draft.engine` or `final.engine` to `voicestudio` with a fi
   node <this-skill>/scripts/voiceover.mjs samples --voices "<name>,<name>" --text "<sentence>"
   ```
 - **No suitable voice yet:** the user can record or import their own voice in the app (Voice cloning), or you can design one from a description with the MCP tools `describe_voice` and `design_voice` (for example "calm Dutch woman, around 40, clear and friendly"). Then make samples again.
-- **Take:** `node <this-skill>/scripts/voiceover.mjs plan`, then `make` ([voice.md](voice.md)). It uses the frozen profile from `voice.json` through the `voicestudio` command. Prefer one continuous take; it is local and free, so no cost check is needed.
-- **Fast draft, full final:** `speech_model` picks the speech model per take, without changing the app's own setting. On Apple Silicon with both VoxCPM2 models installed, use the fast one while shaping the film and the full one for the final take. It is the same model with the same voices:
+- **Take:** `node <this-skill>/scripts/voiceover.mjs plan`, then `make` ([voice.md](voice.md)). It uses the frozen profile from `voice.json` through the `voicestudio` command, or through the same app's local address when `steps` is set (this needs `curl`, which macOS and Windows include). Prefer one continuous take; it is local and free, so no cost check is needed.
+- **Fast draft, full final:** `steps` sets how many diffusion steps the speech model takes: fewer is faster, more is finer. `speech_model` picks the speech model, without changing the app's own setting. With VoxCPM2 installed, use the same model for both takes, with 4 steps while shaping the film and 16 for the final take:
   ```json
-  "draft": { "engine": "voicestudio", "speech_model": "mlx-audio/voxcpm2", "voice": "Yuri", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" },
-  "final": { "engine": "voicestudio", "speech_model": "voxcpm2", "voice": "Yuri", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" }
+  "draft": { "engine": "voicestudio", "speech_model": "voxcpm2", "steps": 4, "voice": "<name>", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" },
+  "final": { "engine": "voicestudio", "speech_model": "voxcpm2", "steps": 16, "voice": "<name>", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" }
   ```
-  - Check `voicestudio --json engines list`: under `tts.backends`, `voxcpm2` is `available`, and `mlx-audio` is `available` with `active_model_id` `voxcpm2`. If so, add both fields to a kit or project that has no `speech_model` yet, and tell the user once. If not, leave `speech_model` out; VoiceStudio then uses its active model for both takes.
-  - To set it up, the user installs VoxCPM2 and VoxCPM2 8-bit in the app (Model Catalogue), picks VoxCPM2 as the model inside MLX-Audio, and then makes VoxCPM2 the active engine again.
+  - Check `voicestudio --json engines list`: under `tts.backends`, `voxcpm2` is `available`. If so, add both fields to a kit or project that has no `speech_model` yet, and tell the user once. If not, leave both out, or offer to let the user install VoxCPM2 in the app (Model Catalogue); without them VoiceStudio uses its active model and its own number of steps for both takes.
+  - **What to expect:** on an M5 Pro, 13 seconds of Dutch speech took about 47 seconds with 32 steps, 32 with 16, 23 with 8 and 18 with 4. The words stayed correct down to 4. Do not go below 4: with 2 steps VoxCPM2 did not stop and gave 90 seconds of audio. For another model, make samples first; the right number differs per model.
+  - `steps` has no effect on `mlx-audio` models, so the script refuses that combination. An older kit or project with `"speech_model": "mlx-audio/voxcpm2"` (VoxCPM2 8-bit) keeps working while that model is installed. When it is not, offer to change the draft to `voxcpm2` with 4 steps.
   - Once the script and pronunciation are approved, run `make --take final`. Emphasis and timing can differ from the draft, so use the final take's own timings for shots and captions before the final render.
 - **Pickups:** change the text or `pronunciation.json` and run `make` again. Only the changed passage is spoken, with the same profile and seed. Check both joins.
-- **Do not use the MCP tool `generate_speech` for files.** It returns the audio as base64 in the conversation, which floods the context. Use the terminal command.
+- **Do not use the MCP tool `generate_speech` for takes.** It has `steps`, but no choice of speech model or seed, so a pickup would not match. By default it also returns the audio as base64 in the conversation, which floods the context. Use `scripts/voiceover.mjs`.
 
 ## Articulation and delivery
 

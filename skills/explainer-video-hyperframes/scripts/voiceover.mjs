@@ -132,9 +132,40 @@ function engineFor(cli, speechModel) {
   return engine;
 }
 
+const cliJson = (cli, args) => {
+  const result = spawnSync(cli, ['--json', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  try {
+    return JSON.parse(result.stdout);
+  } catch {
+    throw new Error(`voicestudio ${args.join(' ')} failed: ${(result.stderr || result.error?.message || '').trim().slice(-400)}`);
+  }
+};
+
+/** The `speak` command has no option for steps, so this sends its request (POST /generate) to the same backend itself. */
+function speakWithSteps(cli, input, out, { voice, language, speed, seed, instruct, steps }, engine) {
+  if (!Number.isInteger(steps) || steps < 1 || steps > 64) throw new Error('steps in voice.json must be a whole number from 1 to 64.');
+  if (engine === 'mlx-audio') throw new Error('VoiceStudio ignores steps for mlx-audio models. Remove steps, or choose another speech_model.');
+  const voices = cliJson(cli, ['voices', 'list']);
+  const named = voices.filter(v => v.name.trim().toLowerCase() === voice.trim().toLowerCase());
+  const found = voices.find(v => v.id === voice) ?? (named.length === 1 ? named[0] : null);
+  if (!found) throw new Error(named.length ? `Several voices are named "${voice}". Use an id: ${named.map(v => v.id).join(', ')}.` : `VoiceStudio has no voice "${voice}".`);
+  const { url } = cliJson(cli, ['status']);
+  if (!url) throw new Error('VoiceStudio is not running. Open the app and try again.');
+  const fields = { profile_id: found.id, num_step: steps, engine, language, speed, seed, instruct };
+  const args = ['-sS', '--max-time', '3600', '-o', out, '-w', '%{http_code}', '-F', `text=<${input}`];
+  for (const [name, value] of Object.entries(fields)) {
+    if (value != null && value !== '') args.push('--form-string', `${name}=${value}`);
+  }
+  const result = spawnSync('curl', [...args, `${url.replace(/\/+$/, '')}/generate`], { encoding: 'utf8' });
+  if (result.error || result.status !== 0) throw new Error(`VoiceStudio at ${url}: ${(result.error?.message || result.stderr).trim()}`);
+  if (result.stdout === '200') return;
+  if (['401', '403'].includes(result.stdout)) throw new Error('This VoiceStudio backend needs an API key, which this script does not use. Remove steps from voice.json.');
+  throw new Error(`VoiceStudio failed (HTTP ${result.stdout}): ${existsSync(out) ? readFileSync(out, 'utf8').slice(0, 400) : ''}`);
+}
+
 /** Writes to a temporary file first, so a failed run never leaves half a take. */
 function speak(text, profile, out) {
-  const { engine, voice, language, speed, seed, instruct, rate, speech_model: speechModel } = profile;
+  const { engine, voice, language, speed, seed, instruct, rate, steps, speech_model: speechModel } = profile;
   if (!['voicestudio', 'say'].includes(engine)) {
     throw new Error(`This script does not generate with "${engine}". Make the take as voice.md describes, then use import.`);
   }
@@ -146,13 +177,15 @@ function speak(text, profile, out) {
   try {
     if (engine === 'voicestudio') {
       const cli = voicestudio();
+      const model = speechModel ? engineFor(cli, speechModel) : undefined;
       const args = ['--json', 'speak', '--voice', voice, '--text-file', input, '-o', temp, '--overwrite', '--timeout', '3600'];
       if (language) args.push('--language', language);
       if (speed != null) args.push('--speed', String(speed));
       if (seed != null) args.push('--seed', String(seed));
       if (instruct) args.push('--instruct', instruct);
-      if (speechModel) args.push('--engine', engineFor(cli, speechModel));
-      exec(cli, args);
+      if (model) args.push('--engine', model);
+      if (steps == null) exec(cli, args);
+      else speakWithSteps(cli, input, temp, profile, model);
     } else {
       exec('say', ['-v', voice, ...(rate ? ['-r', String(rate)] : []), '-o', aiff, '-f', input]);
       exec('ffmpeg', ['-v', 'error', '-y', '-i', aiff, temp]);

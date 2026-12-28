@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
 import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -18,6 +19,7 @@ function setup(t) {
   put('fake', `#!${process.execPath}
 const fs = require('fs'), a = process.argv, v = n => a[a.indexOf(n) + 1];
 if (a.includes('engines')) { console.log(fs.readFileSync('engines', 'utf8')); process.exit(0); }
+for (const name of ['voices', 'status']) if (a.includes(name)) { console.log(fs.readFileSync(name, 'utf8')); process.exit(0); }
 if (a.includes('--engine')) fs.appendFileSync('engine-calls', v('--engine') + '\\n');
 if (fs.existsSync('fail')) { fs.writeFileSync(v('-o'), 'half'); console.error('not running'); process.exit(1); }
 fs.appendFileSync('calls', v('--voice') + '|' + fs.readFileSync(v('--text-file'), 'utf8') + '\\n');
@@ -78,6 +80,46 @@ test('a fast draft model and the full final model make separate takes', t => {
   assert.deepEqual(vo('make').map(p => p.status), ['made']);
   assert.deepEqual(vo('make', '--take', 'final').map(p => p.status), ['made']);
   assert.equal(readFileSync(join(dir, 'engine-calls'), 'utf8'), 'mlx-audio\nvoxcpm2\n');
+});
+
+test('steps go to the backend of the VoiceStudio command', async t => {
+  const { dir, put, voFails } = setup(t);
+  const seen = [];
+  const server = createServer((req, res) => {
+    let body = '';
+    req.setEncoding('utf8').on('data', d => { body += d; }).on('end', () => {
+      seen.push({ url: req.url, ...Object.fromEntries([...body.matchAll(/name="(\w+)"[^]*?\r\n\r\n([^]*?)\r\n--/g)].map(m => [m[1], m[2]])) });
+      res.statusCode = seen.length > 2 ? 500 : 200;
+      res.end(seen.length > 2 ? 'kapot' : 'audio');
+    });
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  t.after(() => server.close());
+  put('status', { url: `http://127.0.0.1:${server.address().port}` });
+  put('voices', [{ id: 'ab12', name: 'Test' }, { id: 'x1', name: 'Dubbel' }, { id: 'x2', name: 'dubbel' }]);
+  put('engines', { tts: { backends: [{ id: 'voxcpm2', available: true }, { id: 'mlx-audio', available: true, active_model_id: 'voxcpm2' }] } });
+  put('SCRIPT.md', 'Hé, "hallo"; dag.');
+  const base = { engine: 'voicestudio', speech_model: 'voxcpm2', voice: 'test', language: 'nl', seed: 7 };
+  const use = extra => put('voice.json', { draft: { ...base, steps: 4, ...extra }, final: { ...base, steps: 16 } });
+  // Not spawnSync: the server in this process has to answer.
+  const make = (...args) => new Promise(done => execFile(process.execPath, [script('voiceover'), 'make', ...args],
+    { cwd: dir, env: { ...process.env, VOICESTUDIO_CLI: join(dir, 'fake') } }, (error, stdout, stderr) => done({ error, stdout, stderr })));
+  use();
+  for (const args of [[], ['--take', 'final']]) {
+    const { error, stdout, stderr } = await make(...args);
+    assert.equal(error, null, stderr);
+    assert.equal(readFileSync(join(dir, JSON.parse(stdout)[0].audio), 'utf8'), 'audio');
+  }
+  assert.deepEqual(seen[0], { url: '/generate', text: 'Hé, "hallo"; dag.', profile_id: 'ab12', num_step: '4', engine: 'voxcpm2', language: 'nl', seed: '7' });
+  assert.equal(seen[1].num_step, '16');
+  assert.match((await make('--redo', 'narrator')).stderr, /HTTP 500.*kapot/);
+  use({ steps: 0 });
+  assert.match(voFails('make'), /whole number/);
+  use({ voice: 'Dubbel' });
+  assert.match(voFails('make'), /x1, x2/);
+  use({ speech_model: 'mlx-audio/voxcpm2' });
+  assert.match(voFails('make'), /ignores steps/);
+  assert.equal(seen.length, 3);
 });
 
 test('a failed take is not registered and leaves no partial file', t => {
