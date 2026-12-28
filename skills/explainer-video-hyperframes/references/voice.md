@@ -29,7 +29,7 @@ Only when the user chooses ElevenLabs, `final` becomes:
 }
 ```
 
-`draft.engine`: `voicestudio` (default), `say` (macOS, fallback), `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `voicestudio`, `recording` or `heygen`. A `voicestudio` entry has `voice`, `language`, `seed`, `speed` and `instruct` instead of the ElevenLabs fields, and optionally `speech_model` for a fast draft and a full final take (see `voicestudio.md`). Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
+`draft.engine`: `voicestudio` (default), `say` (macOS, fallback), `kokoro` (only for languages Kokoro supports, never Dutch) or `recording`. `final.engine`: `elevenlabs`, `voicestudio`, `recording` or `heygen`. A `voicestudio` entry has `voice`, `language`, `seed`, `speed` and `instruct` instead of the ElevenLabs fields, and optionally `speech_model` and `steps` for a fast draft and a full final take (see `voicestudio.md`). Save the user's preference. A saved preference alone never authorizes a paid call or upload. For older kits, fill missing settings for Multilingual v2 in the project copy only. Preserve explicit values, including zero and false.
 
 The ElevenLabs example is a starting point for a calm factual narrator. Higher stability can reduce variation but may flatten delivery. It cannot lock pitch. Pick a voice whose natural register already fits the intended language and audience. Avoid dramatic punctuation and performance tags unless requested. Keep the approved words intact.
 
@@ -78,7 +78,7 @@ Every command uses `draft` from `voice.json`; add `--take final` for the final v
 ## Final voices
 
 - **ElevenLabs (optional, paid):** use the continuity procedure below. If neither MCP nor an environment key is available, follow step 6 of `setup.md`.
-- **VoiceStudio (default):** local and free, so the draft take is normally also the final voice. With different `speech_model` values, make the final take separately with `make --take final`. Use the same continuous-take and pickup rules as below, but no cost check or paid-call approval is needed. Generate with `scripts/voiceover.mjs`. Check the speech model's licence before commercial use: the default model is non-commercial only.
+- **VoiceStudio (default):** local and free, so the draft take is normally also the final voice. With different `speech_model` or `steps` values, make the final take separately with `make --take final`. Use the same continuous-take and pickup rules as below, but no cost check or paid-call approval is needed. Generate with `scripts/voiceover.mjs`. Check the speech model's licence before commercial use: the default model is non-commercial only.
 - **Own recording:** the user records the scenes (or exports them from Clipchamp, Word read-aloud, a phone) as one file per scene or one file for the film. Put them in `assets/vo/`.
 - **HeyGen:** only when the user chooses it; follow the `media-use` skill for the sign-in.
 
