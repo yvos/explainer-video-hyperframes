@@ -115,9 +115,26 @@ function exec(command, args) {
   if (result.status !== 0) throw new Error(`${command} failed: ${(result.stderr || result.stdout || '').trim().slice(-800)}`);
 }
 
+/** `speech_model` is a VoiceStudio engine id, or "mlx-audio/<model>" for one model in that engine. */
+function engineFor(cli, speechModel) {
+  const [engine, model] = speechModel.split('/');
+  const result = spawnSync(cli, ['--json', 'engines', 'list'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  let row;
+  try {
+    row = JSON.parse(result.stdout).tts.backends.find(b => b.id === engine);
+  } catch {
+    throw new Error(`VoiceStudio gave no list of speech models: ${(result.stderr || result.error?.message || '').trim().slice(-400)}`);
+  }
+  // The command can only choose the engine; the model inside mlx-audio is a setting in the app.
+  if (!row?.available || (model && row.active_model_id !== model)) {
+    throw new Error(`Speech model "${speechModel}" is not ready in VoiceStudio${model && row?.available ? ` (${engine} is set to "${row.active_model_id}")` : ''}. See "Fast draft, full final" in references/voicestudio.md.`);
+  }
+  return engine;
+}
+
 /** Writes to a temporary file first, so a failed run never leaves half a take. */
 function speak(text, profile, out) {
-  const { engine, voice, language, speed, seed, instruct, rate } = profile;
+  const { engine, voice, language, speed, seed, instruct, rate, speech_model: speechModel } = profile;
   if (!['voicestudio', 'say'].includes(engine)) {
     throw new Error(`This script does not generate with "${engine}". Make the take as voice.md describes, then use import.`);
   }
@@ -128,12 +145,14 @@ function speak(text, profile, out) {
   writeFileSync(input, text);
   try {
     if (engine === 'voicestudio') {
+      const cli = voicestudio();
       const args = ['--json', 'speak', '--voice', voice, '--text-file', input, '-o', temp, '--overwrite', '--timeout', '3600'];
       if (language) args.push('--language', language);
       if (speed != null) args.push('--speed', String(speed));
       if (seed != null) args.push('--seed', String(seed));
       if (instruct) args.push('--instruct', instruct);
-      exec(voicestudio(), args);
+      if (speechModel) args.push('--engine', engineFor(cli, speechModel));
+      exec(cli, args);
     } else {
       exec('say', ['-v', voice, ...(rate ? ['-r', String(rate)] : []), '-o', aiff, '-f', input]);
       exec('ffmpeg', ['-v', 'error', '-y', '-i', aiff, temp]);

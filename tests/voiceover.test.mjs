@@ -17,6 +17,8 @@ function setup(t) {
   // A stand-in for VoiceStudio: the "audio" is the text it was asked to speak.
   put('fake', `#!${process.execPath}
 const fs = require('fs'), a = process.argv, v = n => a[a.indexOf(n) + 1];
+if (a.includes('engines')) { console.log(fs.readFileSync('engines', 'utf8')); process.exit(0); }
+if (a.includes('--engine')) fs.appendFileSync('engine-calls', v('--engine') + '\\n');
 if (fs.existsSync('fail')) { fs.writeFileSync(v('-o'), 'half'); console.error('not running'); process.exit(1); }
 fs.appendFileSync('calls', v('--voice') + '|' + fs.readFileSync(v('--text-file'), 'utf8') + '\\n');
 fs.copyFileSync(v('--text-file'), v('-o'));`);
@@ -62,6 +64,20 @@ test('only changed passages are spoken again and earlier takes return', t => {
   assert.deepEqual(vo('make', '--redo', 'slot').map(p => p.status), ['unchanged', 'made']);
   assert.notEqual(vo('request').lines[1].audio, before);
   assert.equal(calls().length, 4);
+});
+
+test('a fast draft model and the full final model make separate takes', t => {
+  const { dir, put, vo, voFails } = setup(t);
+  const profile = { engine: 'voicestudio', voice: 'Test', language: 'nl' };
+  put('voice.json', { draft: { ...profile, speech_model: 'mlx-audio/voxcpm2' }, final: { ...profile, speech_model: 'voxcpm2' } });
+  put('SCRIPT.md', 'Hallo.');
+  const engines = active => put('engines', { tts: { backends: [{ id: 'voxcpm2', available: true }, { id: 'mlx-audio', available: true, active_model_id: active }] } });
+  engines('kokoro');
+  assert.match(voFails('make'), /not ready.*"kokoro"/);
+  engines('voxcpm2');
+  assert.deepEqual(vo('make').map(p => p.status), ['made']);
+  assert.deepEqual(vo('make', '--take', 'final').map(p => p.status), ['made']);
+  assert.equal(readFileSync(join(dir, 'engine-calls'), 'utf8'), 'mlx-audio\nvoxcpm2\n');
 });
 
 test('a failed take is not registered and leaves no partial file', t => {

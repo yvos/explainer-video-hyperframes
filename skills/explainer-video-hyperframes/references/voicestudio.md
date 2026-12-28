@@ -64,6 +64,14 @@ In `voice.json`, set `draft.engine` or `final.engine` to `voicestudio` with a fi
   ```
 - **No suitable voice yet:** the user can record or import their own voice in the app (Voice cloning), or you can design one from a description with the MCP tools `describe_voice` and `design_voice` (for example "calm Dutch woman, around 40, clear and friendly"). Then make samples again.
 - **Take:** `node <this-skill>/scripts/voiceover.mjs plan`, then `make` ([voice.md](voice.md)). It uses the frozen profile from `voice.json` through the `voicestudio` command. Prefer one continuous take; it is local and free, so no cost check is needed.
+- **Fast draft, full final:** `speech_model` picks the speech model per take, without changing the app's own setting. On Apple Silicon with both VoxCPM2 models installed, use the fast one while shaping the film and the full one for the final take. It is the same model with the same voices:
+  ```json
+  "draft": { "engine": "voicestudio", "speech_model": "mlx-audio/voxcpm2", "voice": "Yuri", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" },
+  "final": { "engine": "voicestudio", "speech_model": "voxcpm2", "voice": "Yuri", "language": "nl", "seed": 7, "speed": 1.0, "instruct": "" }
+  ```
+  - Check `voicestudio --json engines list`: under `tts.backends`, `voxcpm2` is `available`, and `mlx-audio` is `available` with `active_model_id` `voxcpm2`. If so, add both fields to a kit or project that has no `speech_model` yet, and tell the user once. If not, leave `speech_model` out; VoiceStudio then uses its active model for both takes.
+  - To set it up, the user installs VoxCPM2 and VoxCPM2 8-bit in the app (Model Catalogue), picks VoxCPM2 as the model inside MLX-Audio, and then makes VoxCPM2 the active engine again.
+  - Once the script and pronunciation are approved, run `make --take final`. Emphasis and timing can differ from the draft, so use the final take's own timings for shots and captions before the final render.
 - **Pickups:** change the text or `pronunciation.json` and run `make` again. Only the changed passage is spoken, with the same profile and seed. Check both joins.
 - **Do not use the MCP tool `generate_speech` for files.** It returns the audio as base64 in the conversation, which floods the context. Use the terminal command.
 
@@ -80,6 +88,6 @@ Try these in order; make a short sample after each change and let the user liste
 ## Rules
 
 
-- **Licence:** the app is free, but the default speech model (OmniVoice) is licensed for **non-commercial use only** (CC-BY-NC). Before a commercial video, ask the user to check the model's licence in VoiceStudio's Model Manager, or to choose another engine there.
+- **Licence:** the app is free, but the default speech model (OmniVoice) is licensed for **non-commercial use only** (CC-BY-NC). VoxCPM2, full and 8-bit, is Apache-2.0 and allows commercial use. Before a commercial video, ask the user to check the model's licence in VoiceStudio's Model Manager, or to choose another engine there.
 - **Cloning:** only clone the user's own voice, or a voice whose owner has given consent. Never clone a voice from a video or recording of someone else.
 - VoiceStudio runs locally and costs nothing, so extra samples and takes need no permission. It is slower than ElevenLabs: a sentence can take 5 to 20 seconds.
